@@ -8,3 +8,4 @@ node_modules/
 Courses/*
 !Courses/.gitkeep
 _course_path.txt
+backend/agent/eval/results/

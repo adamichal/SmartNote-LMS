@@ -15,6 +15,10 @@ Feed it a lecture (an MP4/MP3 recording or a plain transcript, plus the presenta
 
 Lectures process in parallel (up to 3 concurrent jobs) in a background thread pool, each with its own progress page and resumable pipeline stages — if a step fails, you can fix the input and retry from that stage instead of starting over.
 
+## Study agent
+
+`backend/agent/` adds an AI agent on top of the notebooks: it builds a quiz from your own notes and grades your answers, using Gemini function calling in a hand-written loop. Every question and grade must quote the notebook word for word, which is checked in code. It comes with an eval set. See [backend/agent/README.md](backend/agent/README.md).
+
 ## Tech stack
 
 | Layer | Technology |

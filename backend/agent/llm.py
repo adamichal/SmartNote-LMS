@@ -81,8 +81,10 @@ class GeminiLLM:
         return LLMReply(text=text, tool_calls=calls)
 
     def add_tool_results(self, results: list[tuple[ToolCall, dict]]) -> None:
+        # Each result is tagged with the id of the call it answers.
         parts = [
-            self.types.Part.from_function_response(name=call.name, response=result, id=call.id)
+            self.types.Part(function_response=self.types.FunctionResponse(
+                id=call.id, name=call.name, response=result))
             for call, result in results
         ]
         self.history.append(self.types.Content(role="user", parts=parts))

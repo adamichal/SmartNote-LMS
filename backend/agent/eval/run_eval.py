@@ -5,7 +5,7 @@
 
 Quiz cases check that the agent builds the requested number of questions,
 stays on the right lecture, and refuses topics the notes don't cover.
-Grading cases are answers we labeled by hand (correct / partial /
+Grading cases are labeled answers (correct / partial /
 incorrect); we compare the agent's verdict to our label.
 
 Results are saved to eval/results/ (not committed: they quote your notes).

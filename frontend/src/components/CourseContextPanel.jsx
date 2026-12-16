@@ -7,7 +7,7 @@ import {
   updateCourseInfo,
 } from "../api/client";
 import ConfirmDialog from "./ConfirmDialog";
-import { Button } from "./ui";
+import { Alert, Button, Icon } from "./ui";
 import FileUploadInput from "./FileUploadInput";
 
 function formatFileSize(bytes) {
@@ -94,7 +94,7 @@ export default function CourseContextPanel({ courseName }) {
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">הקשר קורס</h2>
@@ -105,14 +105,15 @@ export default function CourseContextPanel({ courseName }) {
         <button
           type="button"
           onClick={() => setExpanded(false)}
-          className="text-sm text-slate-500 hover:text-slate-700"
+          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+          aria-label="סגור הקשר קורס"
         >
-          סגור
+          <Icon name="x" size={18} />
         </button>
       </div>
 
       {loading && <p className="text-sm text-slate-500">טוען...</p>}
-      {error && <p className="flash-message flash-message--error">{error}</p>}
+      {error && <Alert tone="error">{error}</Alert>}
 
       {!loading && (
         <div className="space-y-6">
@@ -129,15 +130,10 @@ export default function CourseContextPanel({ courseName }) {
               className="input mt-2 text-sm"
             />
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={handleSaveInfo}
-                disabled={saving}
-                className="btn-primary text-sm"
-              >
+              <Button variant="primary" size="sm" onClick={handleSaveInfo} loading={saving}>
                 {saving ? "שומר..." : "שמור תיאור"}
-              </button>
-              {saveMessage && <span className="text-sm text-green-600">{saveMessage}</span>}
+              </Button>
+              {saveMessage && <span className="text-sm text-emerald-700">{saveMessage}</span>}
             </div>
           </div>
 
@@ -164,7 +160,7 @@ export default function CourseContextPanel({ courseName }) {
                 {materials.map((material) => (
                   <li
                     key={material.filename}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-100 px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2"
                   >
                     <span className="text-sm text-slate-800" dir="ltr">
                       {material.filename}{" "}
@@ -173,9 +169,10 @@ export default function CourseContextPanel({ courseName }) {
                     <button
                       type="button"
                       onClick={() => setMaterialToDelete(material.filename)}
-                      className="text-xs text-red-600 hover:text-red-800"
+                      className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      aria-label={`מחק את ${material.filename}`}
                     >
-                      מחק
+                      <Icon name="trash" size={15} />
                     </button>
                   </li>
                 ))}

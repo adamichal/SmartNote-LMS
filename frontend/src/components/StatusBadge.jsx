@@ -1,26 +1,18 @@
-const STATUS_LABELS = {
-  pending: "ממתין",
-  processing: "בעיבוד",
-  completed: "הושלם",
-  error: "שגיאה",
-  unknown: "לא ידוע",
-};
+import { Badge } from "./ui";
 
-const STATUS_STYLES = {
-  pending: "bg-gray-100 text-gray-700",
-  processing: "bg-blue-100 text-blue-700",
-  completed: "bg-green-100 text-green-700",
-  error: "bg-red-100 text-red-700",
-  unknown: "bg-gray-100 text-gray-500",
+const STATUS = {
+  pending: { label: "ממתין", tone: "neutral" },
+  processing: { label: "בעיבוד", tone: "brand", pulse: true },
+  completed: { label: "הושלם", tone: "success" },
+  error: { label: "שגיאה", tone: "danger" },
+  unknown: { label: "לא ידוע", tone: "neutral" },
 };
 
 export default function StatusBadge({ status }) {
-  const label = STATUS_LABELS[status] || status;
-  const style = STATUS_STYLES[status] || STATUS_STYLES.unknown;
-
+  const config = STATUS[status] || { ...STATUS.unknown, label: status || STATUS.unknown.label };
   return (
-    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${style}`}>
-      {label}
-    </span>
+    <Badge tone={config.tone} dot pulse={config.pulse}>
+      {config.label}
+    </Badge>
   );
 }

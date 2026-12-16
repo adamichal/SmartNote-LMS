@@ -34,7 +34,7 @@ function stageState(stageKey, currentStage, progress, status, skippedStages = []
 function StageIcon({ state }) {
   if (state === "done") return <span className="text-green-600">✓</span>;
   if (state === "skipped") return <span className="text-slate-400">⏭</span>;
-  if (state === "active") return <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-indigo-500" />;
+  if (state === "active") return <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-brand-500" />;
   if (state === "error") return <span className="text-red-600">✕</span>;
   return <span className="text-slate-300">○</span>;
 }
@@ -145,13 +145,13 @@ export default function ProcessingProgress() {
     <div>
       <Link
         to={`/courses/${encodeURIComponent(decodedCourse)}`}
-        className="text-sm text-indigo-600 hover:text-indigo-800"
+        className="text-sm text-brand-600 hover:text-brand-800"
       >
         ← חזרה לרשימת ההרצאות
       </Link>
 
       <div className="mt-4 mb-8">
-        <p className="text-sm font-medium text-indigo-600">{statusTitle}</p>
+        <p className="text-sm font-medium text-brand-600">{statusTitle}</p>
         <h1 className="mt-1 text-3xl font-bold text-slate-900">
           {status?.topic} — הרצאה {status?.number}
         </h1>
@@ -170,7 +170,7 @@ export default function ProcessingProgress() {
                   ? "bg-red-500"
                   : jobStatus === "completed"
                     ? "bg-emerald-500"
-                    : "bg-indigo-600"
+                    : "bg-brand-600"
               }`}
               style={{ width: `${progress}%` }}
             />

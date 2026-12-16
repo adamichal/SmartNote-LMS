@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { createLecture, deleteLecture, exportCourseExamSummariesPdf, exportCourseNotebooksPdf, exportCourseNotebooksZip, getLectures, retryAllLecturesAi } from "../api/client";
 import ConfirmDialog from "../components/ConfirmDialog";
 import CourseContextPanel from "../components/CourseContextPanel";
 import LectureSourcesPanel from "../components/LectureSourcesPanel";
 import NewLectureForm from "../components/NewLectureForm";
 import StatusBadge from "../components/StatusBadge";
+import { Alert, Button, Card, EmptyState, Icon, Menu, PageHeader, Skeleton } from "../components/ui";
 import { downloadCourseNotebooksDocxZip, getWordExportFont } from "../utils/wordExport";
 
 export default function LectureList() {
@@ -25,6 +26,7 @@ export default function LectureList() {
   const [wordExportProgress, setWordExportProgress] = useState(null);
   const [wordIncludeImages, setWordIncludeImages] = useState(true);
   const [retryingAllAi, setRetryingAllAi] = useState(false);
+  const [confirmRetryAll, setConfirmRetryAll] = useState(false);
   const [retryAllMessage, setRetryAllMessage] = useState("");
   const [wordExportMessage, setWordExportMessage] = useState("");
 
@@ -63,15 +65,6 @@ export default function LectureList() {
 
   async function handleRetryAllAi() {
     // each lecture = 2 Gemini calls (notebook + exam summary), so say the numbers up front
-    const count = lectures.length;
-    if (!window.confirm(
-      `לעבד מחדש עם AI את כל ${count} ההרצאות?\n\n`
-      + `זה יפעיל עד ${count * 2} קריאות ל-Gemini (מחברת + סיכום לכל הרצאה) — בתשלום.\n`
-      + "העיבוד לוקח זמן: כמה דקות לכל הרצאה, 3 במקביל.\n\n"
-      + "התמלולים, המצגות והחומרים נשמרים. המחברות הקיימות נשמרות כגיבוי בתיקיית backup.",
-    )) {
-      return;
-    }
     setRetryingAllAi(true);
     setRetryAllMessage("");
     setError("");
@@ -85,6 +78,7 @@ export default function LectureList() {
       setError(typeof err.message === "string" ? err.message : "עיבוד AI מחדש נכשל");
     } finally {
       setRetryingAllAi(false);
+      setConfirmRetryAll(false);
     }
   }
 
@@ -177,93 +171,93 @@ export default function LectureList() {
 
   const completedCount = lectures.filter((lecture) => lecture.status === "completed").length;
 
+  const exporting = exportingWordZip || exportingZip || exportingPdf || exportingSummariesPdf;
+  const exportLabel = exportingWordZip
+    ? wordExportProgress
+      ? wordExportProgress.done >= wordExportProgress.total
+        ? "מסיים הורדה..."
+        : `מייצא Word (${wordExportProgress.done + 1}/${wordExportProgress.total})...`
+      : "מכין Word..."
+    : exportingPdf
+      ? "מייצא PDF..."
+      : exportingSummariesPdf
+        ? "מייצא סיכומים..."
+        : exportingZip
+          ? "מוריד ZIP..."
+          : "ייצוא";
+  const lecturePath = (lecture, page) =>
+    `/courses/${encodeURIComponent(decodedName)}/lectures/${encodeURIComponent(lecture.id)}/${page}`;
+
   return (
     <div>
-      <Link to="/" className="text-sm text-indigo-600 hover:text-indigo-800">
-        ← חזרה לדשבורד
-      </Link>
+      <PageHeader
+        back={{ to: "/", label: "כל הקורסים" }}
+        title={decodedName}
+        subtitle={`${lectures.length} הרצאות · ${completedCount} מחברות מוכנות`}
+        actions={
+          lectures.length > 0 && (
+            <>
+              <Button
+                variant="ghost"
+                icon="refresh"
+                onClick={() => setConfirmRetryAll(true)}
+                disabled={retryingAllAi || exporting}
+              >
+                עבד AI מחדש לכולן
+              </Button>
+              {completedCount > 0 && (
+                <Menu
+                  variant="primary"
+                  icon="download"
+                  label={exportLabel}
+                  loading={exporting}
+                  disabled={exporting}
+                  items={[
+                    {
+                      label: "כל המחברות כ-PDF אחד",
+                      description: "קובץ אחד, מוכן להדפסה",
+                      onClick: handleExportCoursePdfs,
+                    },
+                    {
+                      label: "כל הסיכומים כ-PDF אחד",
+                      description: "סיכומי מבחן של כל ההרצאות",
+                      onClick: handleExportCourseSummariesPdf,
+                    },
+                    "divider",
+                    {
+                      label: "כל המחברות כ-Word",
+                      description: wordIncludeImages ? "ZIP של קבצי Word, כולל תמונות" : "ZIP של קבצי Word, בלי תמונות",
+                      onClick: handleExportCourseWord,
+                    },
+                    {
+                      label: "ZIP עם PDF לכל הרצאה",
+                      description: "קובץ PDF נפרד לכל הרצאה",
+                      onClick: handleExportCoursePdfsZip,
+                    },
+                  ]}
+                >
+                  <label className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-slate-600">
+                    <input
+                      type="checkbox"
+                      checked={wordIncludeImages}
+                      onChange={(event) => setWordIncludeImages(event.target.checked)}
+                      className="accent-brand-600"
+                    />
+                    <span>לכלול תמונות בייצוא ל-Word</span>
+                  </label>
+                  <div className="my-1 h-px bg-slate-100" />
+                </Menu>
+              )}
+            </>
+          )
+        }
+      />
 
-      <div className="mt-4 mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900">{decodedName}</h1>
-          <p className="mt-1 text-slate-500">
-            {lectures.length} הרצאות · {completedCount} מחברות מוכנות
-          </p>
-        </div>
-        {lectures.length > 0 && (
-          <div className="flex flex-col items-end gap-2">
-            <button
-              type="button"
-              onClick={handleRetryAllAi}
-              disabled={retryingAllAi || exportingWordZip || exportingZip || exportingPdf || exportingSummariesPdf}
-              className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-900 hover:bg-amber-100 disabled:opacity-50"
-            >
-              {retryingAllAi ? "שולח לעיבוד..." : "עבד AI מחדש לכל ההרצאות"}
-            </button>
-          </div>
-        )}
-        {completedCount > 0 && (
-          <div className="flex flex-col items-end gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <label className="flex items-center gap-2 text-sm text-slate-600">
-                <input
-                  type="checkbox"
-                  checked={wordIncludeImages}
-                  onChange={(event) => setWordIncludeImages(event.target.checked)}
-                  disabled={exportingWordZip || exportingZip || exportingPdf || exportingSummariesPdf}
-                />
-                <span>כלול תמונות ב-Word</span>
-              </label>
-              <button
-                type="button"
-                onClick={handleExportCourseWord}
-                disabled={exportingWordZip || exportingZip || exportingPdf || exportingSummariesPdf}
-                className="btn-secondary"
-              >
-                {exportingWordZip
-                  ? wordExportProgress
-                    ? wordExportProgress.done >= wordExportProgress.total
-                      ? "מסיים הורדה..."
-                      : `מייצא Word (${wordExportProgress.done + 1}/${wordExportProgress.total})...`
-                    : "מכין Word..."
-                  : "הורד כל המחברות כ-Word"}
-              </button>
-              <button
-                type="button"
-                onClick={handleExportCoursePdfs}
-                disabled={exportingPdf || exportingWordZip || exportingZip || exportingSummariesPdf}
-                className="btn-primary"
-              >
-                {exportingPdf ? "מייצא PDF..." : "הורד כל המחברות כ-PDF אחד"}
-              </button>
-              <button
-                type="button"
-                onClick={handleExportCourseSummariesPdf}
-                disabled={exportingSummariesPdf || exportingWordZip || exportingZip || exportingPdf}
-                className="btn-secondary"
-              >
-                {exportingSummariesPdf ? "מייצא סיכומים..." : "הורד כל הסיכומים כ-PDF אחד"}
-              </button>
-              <button
-                type="button"
-                onClick={handleExportCoursePdfsZip}
-                disabled={exportingZip || exportingWordZip || exportingPdf || exportingSummariesPdf}
-                className="btn-secondary"
-                title="קובץ ZIP עם PDF נפרד לכל הרצאה"
-              >
-                {exportingZip ? "מוריד ZIP..." : "ZIP (PDF לכל הרצאה)"}
-              </button>
-            </div>
-            {wordExportMessage && (
-              <p className="max-w-xl text-right text-sm text-emerald-700">{wordExportMessage}</p>
-            )}
-          </div>
-        )}
+      <div className="mb-6 space-y-3 empty:hidden">
+        {wordExportMessage && <Alert tone="success">{wordExportMessage}</Alert>}
+        {retryAllMessage && <Alert tone="warning">{retryAllMessage}</Alert>}
+        {error && <Alert tone="error">{error}</Alert>}
       </div>
-
-      {retryAllMessage && (
-        <p className="mb-4 text-sm text-amber-800">{retryAllMessage}</p>
-      )}
 
       <div className="mb-8">
         <CourseContextPanel courseName={decodedName} />
@@ -273,91 +267,90 @@ export default function LectureList() {
         <NewLectureForm onCreate={handleCreateLecture} />
       </div>
 
+      <h2 className="mb-3 text-sm font-semibold tracking-wide text-slate-500">הרצאות</h2>
+
       {loading && (
         <ul className="space-y-3" aria-busy="true" aria-label="טוען הרצאות">
           {[0, 1, 2].map((i) => (
-            <li
-              key={i}
-              className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm"
-            >
+            <Card as="li" key={i} className="px-5 py-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex-1 space-y-2">
-                  <div className="h-4 w-2/3 animate-pulse rounded bg-slate-200" />
-                  <div className="h-5 w-20 animate-pulse rounded-full bg-slate-100" />
+                  <Skeleton className="h-4 w-2/3" />
+                  <Skeleton className="h-5 w-20 rounded-full" />
                 </div>
                 <div className="flex gap-2">
-                  <div className="h-8 w-24 animate-pulse rounded-lg bg-slate-200" />
-                  <div className="h-8 w-20 animate-pulse rounded-lg bg-slate-100" />
+                  <Skeleton className="h-8 w-24 rounded-lg" />
+                  <Skeleton className="h-8 w-20 rounded-lg" />
                 </div>
               </div>
-            </li>
+            </Card>
           ))}
         </ul>
       )}
-      {error && <p className="flash-message flash-message--error">{error}</p>}
 
       {!loading && !error && lectures.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <p className="text-4xl">🎓</p>
-          <p className="mt-3 text-slate-600">אין הרצאות בקורס זה עדיין.</p>
-          <p className="mt-1 text-sm text-slate-500">העלה לפחות מקור אחד: מדיה, מצגת, או תמלול.</p>
-        </div>
+        <EmptyState
+          icon="graduation"
+          title="אין הרצאות בקורס זה עדיין"
+          description="העלה לפחות מקור אחד: מדיה, מצגת, או תמלול."
+        />
       )}
 
       {!loading && lectures.length > 0 && (
         <ul className="space-y-3">
           {lectures.map((lecture) => (
-            <li
+            <Card
+              as="li"
               key={lecture.id}
-              className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm transition hover:border-indigo-200"
+              className="px-5 py-4 transition-colors hover:border-brand-200"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-slate-900">
-                    הרצאה {lecture.number}: {lecture.topic}
-                  </p>
-                  <div className="mt-2">
-                    <StatusBadge status={lecture.status} />
+                <div className="flex min-w-0 flex-1 items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-600">
+                    {lecture.number}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-semibold text-slate-900">{lecture.topic}</p>
+                    <div className="mt-1.5">
+                      <StatusBadge status={lecture.status} />
+                    </div>
+                    <LectureSourcesPanel
+                      courseName={decodedName}
+                      lectureId={lecture.id}
+                      compact
+                    />
                   </div>
-                  <LectureSourcesPanel
-                    courseName={decodedName}
-                    lectureId={lecture.id}
-                    compact
-                  />
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {/* show it whenever the file exists, even if the status got stuck */}
+                  {(lecture.status === "completed" || lecture.has_notebook) && (
+                    <Button variant="primary" size="sm" icon="notebook" to={lecturePath(lecture, "notebook")}>
+                      פתח מחברת
+                    </Button>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-expanded={expandedSourcesId === lecture.id}
                     onClick={() =>
                       setExpandedSourcesId((current) =>
                         current === lecture.id ? null : lecture.id,
                       )
                     }
-                    className="btn-secondary"
                   >
                     {expandedSourcesId === lecture.id ? "הסתר מקורות" : "מקורות"}
-                  </button>
-                  {/* show it whenever the file exists, even if the status got stuck */}
-                  {(lecture.status === "completed" || lecture.has_notebook) && (
-                    <Link
-                      to={`/courses/${encodeURIComponent(decodedName)}/lectures/${encodeURIComponent(lecture.id)}/notebook`}
-                      className="btn-primary"
-                    >
-                      פתח מחברת
-                    </Link>
-                  )}
-                  <Link
-                    to={`/courses/${encodeURIComponent(decodedName)}/lectures/${encodeURIComponent(lecture.id)}/progress`}
-                    className="btn-secondary"
-                  >
+                  </Button>
+                  <Button variant="ghost" size="sm" to={lecturePath(lecture, "progress")}>
                     {lecture.status === "completed" ? "סטטוס" : "המשך עיבוד"}
-                  </Link>
+                  </Button>
                   <button
                     type="button"
                     onClick={() => setLectureToDelete(lecture)}
-                    className="rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50"
+                    className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                    title="מחק הרצאה"
+                    aria-label={`מחק את הרצאה ${lecture.number}`}
                   >
-                    מחק
+                    <Icon name="trash" size={16} />
                   </button>
                 </div>
               </div>
@@ -367,9 +360,28 @@ export default function LectureList() {
                   lectureId={lecture.id}
                 />
               )}
-            </li>
+            </Card>
           ))}
         </ul>
+      )}
+
+      {confirmRetryAll && (
+        <ConfirmDialog
+          tone="primary"
+          title="עיבוד AI מחדש לכל ההרצאות"
+          message={`זה יפעיל עד ${lectures.length * 2} קריאות ל-Gemini (מחברת + סיכום לכל אחת מ-${lectures.length} ההרצאות), והן בתשלום.`}
+          confirmLabel="עבד מחדש"
+          loadingLabel="שולח לעיבוד..."
+          loading={retryingAllAi}
+          onConfirm={handleRetryAllAi}
+          onCancel={() => setConfirmRetryAll(false)}
+        >
+          <ul className="list-disc space-y-1 ps-5 text-sm text-slate-600">
+            <li>העיבוד לוקח כמה דקות לכל הרצאה, 3 במקביל.</li>
+            <li>התמלולים, המצגות והחומרים נשמרים.</li>
+            <li>המחברות הקיימות נשמרות כגיבוי בתיקיית backup.</li>
+          </ul>
+        </ConfirmDialog>
       )}
 
       {lectureToDelete && (

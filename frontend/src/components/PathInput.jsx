@@ -4,7 +4,7 @@ import { validateFilePath } from "../api/client";
 function ValidationIcon({ status }) {
   if (status === "validating") {
     return (
-      <span className="flex h-5 w-5 items-center justify-center text-gray-400" title="בודק...">
+      <span className="flex h-5 w-5 items-center justify-center text-slate-400" title="בודק...">
         <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
@@ -85,11 +85,11 @@ export default function PathInput({ id, label, placeholder, fileType, value, onC
       ? "border-green-400 focus:border-green-500 focus:ring-green-500"
       : status === "invalid"
         ? "border-red-400 focus:border-red-500 focus:ring-red-500"
-        : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-500";
+        : "border-slate-300 focus:border-brand-500 focus:ring-brand-500";
 
   return (
     <div className="sm:col-span-2">
-      <label htmlFor={id} className="block text-sm font-medium text-gray-700">
+      <label htmlFor={id} className="block text-sm font-medium text-slate-700">
         {label}
       </label>
       <div className="relative mt-1">

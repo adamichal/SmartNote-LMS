@@ -291,7 +291,7 @@ export default function NotebookEditor() {
               onClick={() => setViewMode("notebook")}
               className={`rounded-md px-3 py-1.5 text-sm ${
                 viewMode === "notebook"
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-brand-600 text-white"
                   : "text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -302,7 +302,7 @@ export default function NotebookEditor() {
               onClick={() => setViewMode("summary")}
               className={`rounded-md px-3 py-1.5 text-sm ${
                 viewMode === "summary"
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-brand-600 text-white"
                   : "text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -337,7 +337,7 @@ export default function NotebookEditor() {
           <button
             type="button"
             onClick={() => setFocusMode((value) => !value)}
-            className={`btn-secondary ${focusMode ? "ring-2 ring-indigo-300" : ""}`}
+            className={`btn-secondary ${focusMode ? "ring-2 ring-brand-300" : ""}`}
             title="הסתר סרגל כלים ותוכן עניינים לקריאה נוחה"
           >
             {focusMode ? "יציאה ממצב קריאה" : "מצב קריאה"}

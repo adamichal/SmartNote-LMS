@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { retryLecture, retryLectureAiOnly } from "../api/client";
+import { Alert, Button, Card, PageHeader } from "../components/ui";
 
 const STAGES = [
   { key: "audio_extraction", label: "חילוץ אודיו", min: 0, max: 10 },
@@ -34,7 +35,7 @@ function stageState(stageKey, currentStage, progress, status, skippedStages = []
 function StageIcon({ state }) {
   if (state === "done") return <span className="text-green-600">✓</span>;
   if (state === "skipped") return <span className="text-slate-400">⏭</span>;
-  if (state === "active") return <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-indigo-500" />;
+  if (state === "active") return <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-brand-500" />;
   if (state === "error") return <span className="text-red-600">✕</span>;
   return <span className="text-slate-300">○</span>;
 }
@@ -143,21 +144,13 @@ export default function ProcessingProgress() {
 
   return (
     <div>
-      <Link
-        to={`/courses/${encodeURIComponent(decodedCourse)}`}
-        className="text-sm text-indigo-600 hover:text-indigo-800"
-      >
-        ← חזרה לרשימת ההרצאות
-      </Link>
+      <PageHeader
+        back={{ to: `/courses/${encodeURIComponent(decodedCourse)}`, label: decodedCourse }}
+        title={status ? `הרצאה ${status.number}: ${status.topic}` : "טוען..."}
+        subtitle={statusTitle}
+      />
 
-      <div className="mt-4 mb-8">
-        <p className="text-sm font-medium text-indigo-600">{statusTitle}</p>
-        <h1 className="mt-1 text-3xl font-bold text-slate-900">
-          {status?.topic} — הרצאה {status?.number}
-        </h1>
-      </div>
-
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <Card className="p-6">
         <div className="mb-6">
           <div className="mb-2 flex items-center justify-between text-sm text-slate-600">
             <span>התקדמות כללית</span>
@@ -170,7 +163,7 @@ export default function ProcessingProgress() {
                   ? "bg-red-500"
                   : jobStatus === "completed"
                     ? "bg-emerald-500"
-                    : "bg-indigo-600"
+                    : "bg-brand-600"
               }`}
               style={{ width: `${progress}%` }}
             />
@@ -202,45 +195,41 @@ export default function ProcessingProgress() {
         </ul>
 
         {jobStatus === "error" && status?.error && (
-          <div className="flash-message flash-message--error mt-6">{status.error}</div>
+          <Alert tone="error" className="mt-6">{status.error}</Alert>
         )}
 
-        {error && <div className="flash-message flash-message--error mt-4">{error}</div>}
+        {error && <Alert tone="error" className="mt-4">{error}</Alert>}
 
         <div className="mt-6 flex flex-wrap gap-3">
           {jobStatus === "completed" && status?.has_notebook && (
-            <Link
+            <Button
+              variant="primary"
+              icon="notebook"
               to={`/courses/${encodeURIComponent(decodedCourse)}/lectures/${encodeURIComponent(decodedLecture)}/notebook`}
-              className="btn-primary"
             >
               פתח מחברת
-            </Link>
+            </Button>
           )}
 
           {canRetryAiOnly && (
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              icon="refresh"
               onClick={handleRetryAiOnly}
-              disabled={retrying}
-              className="btn-secondary disabled:opacity-50"
-              title="מריץ מחדש רק את שלב Gemini ואת הרכבת המחברת — ללא תמלול מחדש"
+              loading={retrying}
+              title="מריץ מחדש רק את שלב Gemini ואת הרכבת המחברת, בלי תמלול מחדש"
             >
               {retrying ? "מעבד..." : "עבד AI מחדש"}
-            </button>
+            </Button>
           )}
 
           {(jobStatus === "error" || (jobStatus === "completed" && !status?.has_notebook)) && (
-            <button
-              type="button"
-              onClick={handleRetry}
-              disabled={retrying}
-              className="btn-primary disabled:opacity-50"
-            >
+            <Button variant="primary" icon="refresh" onClick={handleRetry} loading={retrying}>
               {retrying ? "מנסה שוב..." : "נסה שוב מההתחלה"}
-            </button>
+            </Button>
           )}
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

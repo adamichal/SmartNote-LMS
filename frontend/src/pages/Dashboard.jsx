@@ -3,6 +3,7 @@ import { createCourse, deleteCourse, getCourses } from "../api/client";
 import ConfirmDialog from "../components/ConfirmDialog";
 import CourseCard from "../components/CourseCard";
 import NewCourseModal from "../components/NewCourseModal";
+import { Alert, Button, Card, EmptyState, PageHeader, Skeleton } from "../components/ui";
 
 export default function Dashboard() {
   const [courses, setCourses] = useState([]);
@@ -51,29 +52,41 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900">הקורסים שלי</h1>
-          <p className="mt-1 text-slate-500">המר הרצאות למחברות לימוד מסודרות</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setModalOpen(true)}
-          className="btn-primary"
-        >
-          + קורס חדש
-        </button>
-      </div>
+      <PageHeader
+        title="הקורסים שלי"
+        subtitle="המר הרצאות למחברות לימוד מסודרות"
+        actions={
+          <Button variant="primary" icon="plus" onClick={() => setModalOpen(true)}>
+            קורס חדש
+          </Button>
+        }
+      />
 
-      {loading && <p className="text-gray-500">טוען...</p>}
-      {error && <p className="flash-message flash-message--error">{error}</p>}
+      {error && <Alert tone="error" className="mb-6">{error}</Alert>}
+
+      {loading && (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="טוען קורסים">
+          {[0, 1, 2].map((i) => (
+            <Card key={i} className="p-6">
+              <Skeleton className="mb-4 h-11 w-11 rounded-xl" />
+              <Skeleton className="h-5 w-2/3" />
+              <Skeleton className="mt-2 h-4 w-1/3" />
+            </Card>
+          ))}
+        </div>
+      )}
 
       {!loading && !error && courses.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <p className="text-4xl">📓</p>
-          <p className="mt-3 text-slate-600">אין קורסים עדיין</p>
-          <p className="mt-1 text-sm text-slate-500">צור קורס חדש והעלה את ההרצאה הראשונה שלך.</p>
-        </div>
+        <EmptyState
+          icon="book"
+          title="אין קורסים עדיין"
+          description="צור קורס חדש והעלה את ההרצאה הראשונה שלך."
+          action={
+            <Button variant="primary" icon="plus" onClick={() => setModalOpen(true)}>
+              קורס חדש
+            </Button>
+          }
+        />
       )}
 
       {!loading && courses.length > 0 && (

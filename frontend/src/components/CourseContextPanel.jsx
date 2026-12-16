@@ -7,6 +7,7 @@ import {
   updateCourseInfo,
 } from "../api/client";
 import ConfirmDialog from "./ConfirmDialog";
+import { Button } from "./ui";
 import FileUploadInput from "./FileUploadInput";
 
 function formatFileSize(bytes) {
@@ -86,13 +87,9 @@ export default function CourseContextPanel({ courseName }) {
 
   if (!expanded) {
     return (
-      <button
-        type="button"
-        onClick={() => setExpanded(true)}
-        className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-      >
-        ⚙️ הקשר קורס (תיאור + חומרים משותפים)
-      </button>
+      <Button variant="secondary" icon="layers" onClick={() => setExpanded(true)}>
+        הקשר קורס (תיאור + חומרים משותפים)
+      </Button>
     );
   }
 
@@ -129,7 +126,7 @@ export default function CourseContextPanel({ courseName }) {
               value={info}
               onChange={(event) => setInfo(event.target.value)}
               placeholder="מטרות הקורס, קהל יעד, מושגי יסוד, סילבוס כללי..."
-              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="input mt-2 text-sm"
             />
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <button

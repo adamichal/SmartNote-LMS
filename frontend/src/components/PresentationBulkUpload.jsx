@@ -15,8 +15,8 @@ export default function PresentationBulkUpload({ uploadIds, onChange }) {
 
   return (
     <div className="sm:col-span-2">
-      <span className="block text-sm font-medium text-gray-700">מצגות (PDF) — אופציונלי</span>
-      <p className="mt-1 text-xs text-gray-500">
+      <span className="block text-sm font-medium text-slate-700">מצגות (PDF) — אופציונלי</span>
+      <p className="mt-1 text-xs text-slate-500">
         ניתן לבחור כמה מצגות בבת אחת. כולן יעובדו כמקור ראשי להרצאה.
       </p>
 
@@ -32,9 +32,9 @@ export default function PresentationBulkUpload({ uploadIds, onChange }) {
       </div>
 
       {uploadIds.length > 0 && (
-        <div className="mt-3 rounded-lg border border-gray-100 p-3">
+        <div className="mt-3 rounded-lg border border-slate-100 p-3">
           <div className="mb-2 flex items-center justify-between gap-3">
-            <span className="text-xs font-medium text-gray-600">
+            <span className="text-xs font-medium text-slate-600">
               {uploadIds.length} מצגות מוכנות לעיבוד
             </span>
             <button
@@ -49,7 +49,7 @@ export default function PresentationBulkUpload({ uploadIds, onChange }) {
             {uploadIds.map((uploadId, index) => (
               <li
                 key={uploadId}
-                className="flex items-center justify-between gap-3 text-sm text-gray-700"
+                className="flex items-center justify-between gap-3 text-sm text-slate-700"
               >
                 <span>מצגת {index + 1}</span>
                 <span className="flex items-center gap-2">
@@ -69,7 +69,7 @@ export default function PresentationBulkUpload({ uploadIds, onChange }) {
       )}
 
       {uploadIds.length === 0 && (
-        <p className="mt-2 text-xs text-gray-500">
+        <p className="mt-2 text-xs text-slate-500">
           העלה מצגת אחת או יותר — גם בלי מדיה או תמלול.
         </p>
       )}

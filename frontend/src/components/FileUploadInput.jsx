@@ -103,14 +103,14 @@ export default function FileUploadInput({
   return (
     <div className={compact ? "" : "sm:col-span-2"}>
       {label && (
-        <span className="block text-sm font-medium text-gray-700">{label}</span>
+        <span className="block text-sm font-medium text-slate-700">{label}</span>
       )}
       <div className={`${label ? "mt-2" : ""} flex flex-wrap items-center gap-3`}>
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={status === "uploading"}
-          className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
         >
           {status === "uploading" ? "מעלה..." : multiple ? "בחר קבצים" : "בחר קובץ"}
         </button>
@@ -124,25 +124,25 @@ export default function FileUploadInput({
           className="hidden"
         />
         {fileName && status === "complete" && (
-          <span className="flex items-center gap-2 text-sm text-gray-700">
+          <span className="flex items-center gap-2 text-sm text-slate-700">
             <CheckIcon />
             <span dir="ltr">{fileName}</span>
           </span>
         )}
         {fileName && status === "uploading" && (
-          <span className="text-sm text-gray-500" dir="ltr">{fileName}</span>
+          <span className="text-sm text-slate-500" dir="ltr">{fileName}</span>
         )}
       </div>
 
       {status === "uploading" && (
         <div className="mt-3">
-          <div className="h-2 overflow-hidden rounded-full bg-gray-200">
+          <div className="h-2 overflow-hidden rounded-full bg-slate-200">
             <div
-              className="h-full rounded-full bg-indigo-600 transition-all duration-300"
+              className="h-full rounded-full bg-brand-600 transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className="mt-1 text-xs text-gray-500">{progress}%</p>
+          <p className="mt-1 text-xs text-slate-500">{progress}%</p>
         </div>
       )}
 

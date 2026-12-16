@@ -1,13 +1,40 @@
 @import "tailwindcss";
 
+/* Design tokens: one brand colour (the notebook blue) + slate neutrals.
+   Use them as Tailwind classes: bg-brand-600, text-brand-700, ring-brand-200 ... */
+@theme {
+  /* Navy + gold, from Michal's palette (Adobe Color theme, 16.12). */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dae7ff;
+  --color-brand-200: #b0ccff;
+  --color-brand-300: #86a9e8;
+  --color-brand-400: #5a82cc;
+  --color-brand-500: #3461b0;
+  --color-brand-600: #1c4694;
+  --color-brand-700: #1a3c7e;
+  --color-brand-800: #263d69;
+  --color-brand-900: #212b3f;
+  --color-gold-50: #fff8e8;
+  --color-gold-100: #fff0cf;
+  --color-gold-200: #fada93;
+  --color-gold-300: #e9bf62;
+  --color-gold-500: #b8892c;
+  --color-gold-600: #946e1c;
+  --color-gold-700: #7a5b20;
+  --color-gold-800: #614e26;
+  --font-sans: "Assistant", "Segoe UI", Arial, sans-serif;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
 :root {
   --font-sans: "Assistant", "Segoe UI", Arial, sans-serif;
   --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
-  --app-bg: #f8fafc;
+  --app-bg: #fbfaf7;
   --paper-shadow: 0 8px 32px rgba(15, 23, 42, 0.05);
-  --accent: #3b6ea5;
-  --accent-soft: #eff6ff;
-  --accent-muted: #bfdbfe;
+  --accent: #1c4694;
+  --accent-soft: #eef4ff;
+  --accent-muted: #b0ccff;
   --ink: #000000;
   --ink-soft: #334155;
   --paper: #ffffff;
@@ -15,12 +42,12 @@
   --reading-size: 1.25rem;
   --reading-leading: 2;
 
-  --tone-blue: #3b6ea5;
-  --tone-blue-bg: #eff6ff;
-  --tone-blue-ink: #1e3a5f;
-  --tone-blue-light: #5b8ec4;
-  --tone-purple-bg: #f3eef8;
-  --tone-purple-ink: #5b4b7a;
+  --tone-blue: #1c4694;
+  --tone-blue-bg: #eef4ff;
+  --tone-blue-ink: #212b3f;
+  --tone-blue-light: #5a82cc;
+  --tone-purple-bg: #fff8e8; /* definitions + quotes: gold tint */
+  --tone-purple-ink: #614e26;
   --tone-green-bg: #e8f5ec;
   --tone-green-ink: #1a5c34;
   --tone-pink-bg: #fff0f5;
@@ -34,7 +61,7 @@ body {
 }
 
 ::selection {
-  background: rgba(59, 110, 165, 0.2);
+  background: rgba(28, 70, 148, 0.2);
   color: var(--ink);
 }
 
@@ -44,7 +71,11 @@ body {
   z-index: 40;
 }
 
+/* Legacy button classes, kept for pages not yet moved to <Button>. Same look as ui/Button. */
 .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   border-radius: 0.625rem;
   background: var(--accent);
   padding: 0.5rem 1rem;
@@ -55,7 +86,7 @@ body {
 }
 
 .btn-primary:hover {
-  background: #2f5a87;
+  background: #1a3c7e;
 }
 
 .btn-primary:disabled {
@@ -63,18 +94,50 @@ body {
 }
 
 .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   border-radius: 0.625rem;
   border: 1px solid #e2e8f0;
   background: #fff;
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #475569;
-  transition: background 0.15s ease;
+  color: #334155;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-secondary:hover {
   background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+/* Text input, shared by forms. */
+.input {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input::placeholder {
+  color: #94a3b8;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 3px var(--color-brand-100);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .btn-secondary:disabled {
@@ -117,7 +180,7 @@ body {
   content: "";
   display: block;
   height: 3px;
-  background: var(--tone-blue);
+  background: var(--color-gold-500);
 }
 
 .notebook-content {
@@ -272,14 +335,14 @@ body {
 .notebook-content blockquote {
   margin: 1.25rem 0;
   padding: 0.85rem 1rem;
-  border-right: 3px solid #c4b5d8;
+  border-right: 3px solid #fada93;
   background: var(--tone-purple-bg);
   border-radius: 0.4rem;
   color: var(--tone-purple-ink);
 }
 
 .notebook-definition {
-  border-color: #c4b5d8;
+  border-color: #fada93;
   background: var(--tone-purple-bg);
   color: var(--tone-purple-ink);
 }
@@ -462,13 +525,13 @@ body {
   color: var(--tone-blue);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgba(59, 110, 165, 0.35);
+  text-decoration-color: rgba(28, 70, 148, 0.35);
   text-underline-offset: 3px;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .notebook-content a:hover {
-  color: #2f5a87;
+  color: #1a3c7e;
   text-decoration-color: rgba(47, 90, 135, 0.5);
 }
 
@@ -636,8 +699,8 @@ body {
 }
 
 .stage-card--active {
-  border-color: #dcc9b6;
-  background: #f7f3ed;
+  border-color: var(--color-brand-200);
+  background: var(--color-brand-50);
 }
 
 .stage-card--done {
@@ -841,30 +904,3 @@ body {
   border: 0;
 }
 
-.notebook-editor-header__back {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--tone-blue);
-  transition: color 0.15s ease;
-}
-
-.notebook-editor-header__back:hover {
-  color: #2f5a87;
-}
-
-.notebook-editor-header__title {
-  margin: 0.5rem 0 0.25rem;
-  font-family: var(--font-sans);
-  font-size: 1.65rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #0f172a;
-}
-
-.notebook-editor-header__meta {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: #64748b;
-}

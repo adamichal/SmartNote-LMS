@@ -1,18 +1,25 @@
 import { Link } from "react-router-dom";
+import { Card, Icon } from "./ui";
 
 export default function CourseCard({ course, onDelete }) {
+  const count = course.lecture_count;
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-indigo-500 to-violet-400 opacity-0 transition group-hover:opacity-100" />
-      <Link to={`/courses/${encodeURIComponent(course.name)}`} className="block">
-        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-xl">
-          📚
-        </div>
+    <Card interactive className="group relative overflow-hidden">
+      <Link
+        to={`/courses/${encodeURIComponent(course.name)}`}
+        className="block p-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600"
+      >
+        <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gold-100 text-gold-700">
+          <Icon name="book" size={22} />
+        </span>
         <h2 className="text-lg font-bold text-slate-900">{course.name}</h2>
-        <p className="mt-2 text-sm text-slate-500">
-          {course.lecture_count === 1 ? "הרצאה אחת" : `${course.lecture_count} הרצאות`}
+        <p className="mt-1.5 text-sm text-slate-500">
+          {count === 0 ? "עדיין אין הרצאות" : count === 1 ? "הרצאה אחת" : `${count} הרצאות`}
         </p>
-        <p className="mt-4 text-sm font-medium text-indigo-600">פתח קורס ←</p>
+        <p className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+          פתח קורס
+          <Icon name="arrowLeft" size={16} className="transition-transform group-hover:-translate-x-0.5" />
+        </p>
       </Link>
       <button
         type="button"
@@ -20,11 +27,12 @@ export default function CourseCard({ course, onDelete }) {
           event.preventDefault();
           onDelete(course);
         }}
-        className="absolute left-4 top-4 rounded-lg px-2 py-1 text-xs text-red-600 opacity-0 transition hover:bg-red-50 group-hover:opacity-100"
+        className="absolute left-3 top-3 rounded-lg p-2 text-slate-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 group-hover:opacity-100"
         title="מחק קורס"
+        aria-label={`מחק את הקורס ${course.name}`}
       >
-        מחק
+        <Icon name="trash" size={16} />
       </button>
-    </div>
+    </Card>
   );
 }

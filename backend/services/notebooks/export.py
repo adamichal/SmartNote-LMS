@@ -8,9 +8,9 @@ import fitz
 import markdown
 import pypandoc
 
-from backend.services import filesystem as fs
-from backend.services.notebook import normalize_image_filename, read_notebook
-from backend.services.notebook_format import format_notebook_content
+from backend.services.notebooks.formatting import format_notebook_content
+from backend.services.notebooks.notebook import normalize_image_filename, read_notebook
+from backend.services.storage import filesystem as fs
 
 IMAGE_PATH_PATTERN = re.compile(
     r"!\[([^\]]*)\]\((?:\./)?(?:extracted_images/)?((?:page|slide)_\d+\.png)\)",
@@ -727,7 +727,7 @@ def export_course_notebooks_combined_pdf(course_name: str) -> tuple[Path, str]:
 
 def export_course_exam_summaries_combined_pdf(course_name: str) -> tuple[Path, str]:
     """Merge all exam summaries into a single PDF."""
-    from backend.services.exam_summary import read_exam_summary
+    from backend.services.notebooks.exam_summary import read_exam_summary
 
     course_path = fs.get_course_path_or_404(course_name)
     ready = _ready_exam_summaries(course_name)

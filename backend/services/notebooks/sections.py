@@ -6,21 +6,21 @@ from pathlib import Path
 from google.genai import types
 
 from backend.config import GEMINI_API_KEY
-from backend.services.course_context import build_course_context_for_lecture
-from backend.services.filesystem import (
-    get_course_path_or_404,
-    list_lectures,
-    parse_lecture_folder,
-)
-from backend.services.gemini import (
+from backend.services.ai.gemini import (
     _RETRIABLE_STRINGS,
     _RETRY_DELAYS,
     _fill_prompt_template,
     _strip_code_fences,
 )
-from backend.services.gemini_utils import get_client, resolve_gemini_model
-from backend.services.notebook import read_notebook, save_notebook
-from backend.services.notebook_styling import enrich_notebook_markdown
+from backend.services.ai.gemini_utils import get_client, resolve_gemini_model
+from backend.services.notebooks.notebook import read_notebook, save_notebook
+from backend.services.notebooks.styling import enrich_notebook_markdown
+from backend.services.storage.course_context import build_course_context_for_lecture
+from backend.services.storage.filesystem import (
+    get_course_path_or_404,
+    list_lectures,
+    parse_lecture_folder,
+)
 
 SECTION_SUMMARY = "summary"
 SECTION_PLACEMENT = "placement"
@@ -113,7 +113,7 @@ def _parse_generated_sections(text: str, requested: list[str]) -> dict[str, str]
 def _call_sections_gemini(client, model_name: str, user_prompt: str, lecture_path: Path):
     import time
 
-    from backend.services.job_status import log_pipeline
+    from backend.services.processing.job_status import log_pipeline
 
     for attempt in range(len(_RETRY_DELAYS) + 1):
         try:

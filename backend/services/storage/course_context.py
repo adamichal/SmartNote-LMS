@@ -6,7 +6,7 @@ import fitz
 from fastapi import HTTPException
 
 from backend.config import COURSE_CONTEXT_MAX_CHARS
-from backend.services.filesystem import (
+from backend.services.storage.filesystem import (
     get_course_path_or_404,
     list_lectures,
     parse_lecture_folder,
@@ -103,7 +103,7 @@ def delete_course_material(course_name: str, filename: str) -> None:
 
 
 def add_course_material_file(course_name: str, upload_id: str) -> dict:
-    from backend.services import uploads as upload_service
+    from backend.services.storage import uploads as upload_service
 
     course_path = get_course_path_or_404(course_name)
     ensure_course_materials_dir(course_path)

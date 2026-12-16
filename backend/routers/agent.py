@@ -20,7 +20,7 @@ from backend.models.schemas import (
     QuizRequest,
     QuizResponse,
 )
-from backend.services.filesystem import get_course_path_or_404, get_lecture_path
+from backend.services.storage.filesystem import get_course_path_or_404, get_lecture_path
 
 router = APIRouter(prefix="/api/courses/{course_name}/quiz", tags=["study agent"])
 

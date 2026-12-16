@@ -4,7 +4,7 @@ from pathlib import Path
 
 from fastapi import HTTPException
 
-from backend.services.filesystem import get_lecture_path, parse_lecture_folder
+from backend.services.storage.filesystem import get_lecture_path, parse_lecture_folder
 
 
 def read_job_status(lecture_path: Path) -> dict:
@@ -36,7 +36,7 @@ INTERRUPTED_ERROR = "העיבוד נקטע (השרת הופעל מחדש) — א
 
 def _recover_lecture(lecture_path: Path) -> str | None:
     """Fix one lecture left in processing/pending by a stopped server. Returns what was done."""
-    from backend.services.notebook_backup import (
+    from backend.services.notebooks.backup import (
         latest_backup_with_notebook,
         restore_backup,
     )

@@ -8,9 +8,9 @@ from fastapi.testclient import TestClient
 
 from backend.agent import study
 from backend.agent.llm import LLMReply
-from backend.agent.tests.test_agent import RISK, FakeLLM, call
 from backend.routers import agent as agent_router
-from backend.services import filesystem
+from backend.services.storage import filesystem
+from tests.agent.test_agent import RISK, FakeLLM, call
 
 FIXTURES = Path(__file__).parent / "fixtures"
 QUOTE = "תוחלת הנזק שווה להסתברות כפול החומרה"

@@ -1,20 +1,22 @@
 from datetime import datetime, timezone
 from pathlib import Path
 
-from backend.services import audio, gemini, notebook, pdf, transcription
-from backend.services.ffmpeg_utils import resolve_ffmpeg_executable
-from backend.services.job_status import log_pipeline, write_job_status
-from backend.services.notebook_backup import (
+from backend.services.ai import gemini
+from backend.services.ai.prompt_version import current_prompt_version
+from backend.services.notebooks import notebook
+from backend.services.notebooks.backup import (
     BACKUP_DIR_NAME,
     backup_ai_outputs,
     restore_backup,
 )
-from backend.services.prompt_version import current_prompt_version
+from backend.services.processing import audio, pdf, transcription
+from backend.services.processing.ffmpeg_utils import resolve_ffmpeg_executable
+from backend.services.processing.job_status import log_pipeline, write_job_status
 
 
 def _write_quality_report_safely(lecture_path: Path) -> None:
     # local checks only (no Gemini); a bug here must never turn a finished notebook into an error
-    from backend.services.quality_checks import write_quality_report
+    from backend.services.notebooks.quality_checks import write_quality_report
 
     try:
         write_quality_report(lecture_path)

@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import HTTPException
 
 from backend.config import UPLOADS_BASE_PATH
-from backend.services.files import MEDIA_EXTENSIONS, PDF_EXTENSIONS
+from backend.services.storage.files import MEDIA_EXTENSIONS, PDF_EXTENSIONS
 
 CONTENT_RANGE_PATTERN = re.compile(r"^bytes (\d+)-(\d+)/(\d+)$")
 TRANSCRIPT_EXTENSIONS = {".txt"}
@@ -253,7 +253,7 @@ def finalize_upload_to_course_materials(upload_id: str, course_path: Path) -> Pa
     if meta["file_type"] != "course_material":
         raise HTTPException(status_code=400, detail="Upload is not a course material")
 
-    from backend.services.course_context import ensure_course_materials_dir
+    from backend.services.storage.course_context import ensure_course_materials_dir
 
     materials_dir = ensure_course_materials_dir(course_path)
     dest_name = Path(meta["filename"]).name

@@ -13,9 +13,9 @@ from pathlib import Path
 from google.genai import types
 
 from backend.config import GEMINI_API_KEY
-from backend.services.filesystem import parse_lecture_folder
-from backend.services.gemini_utils import get_client, resolve_gemini_model
-from backend.services.job_status import log_pipeline
+from backend.services.ai.gemini_utils import get_client, resolve_gemini_model
+from backend.services.processing.job_status import log_pipeline
+from backend.services.storage.filesystem import parse_lecture_folder
 
 EXAM_SUMMARY_FILENAME = "exam_summary.md"
 
@@ -248,8 +248,11 @@ def refresh_exam_summary(lecture_path: Path, notebook_content: str) -> Path:
 
 def regenerate_course_exam_summaries(course_name: str) -> dict:
     """Rebuild exam_summary.md for every lecture that has a notebook."""
-    from backend.services.filesystem import get_course_path_or_404, list_lectures
-    from backend.services.notebook import read_notebook
+    from backend.services.notebooks.notebook import read_notebook
+    from backend.services.storage.filesystem import (
+        get_course_path_or_404,
+        list_lectures,
+    )
 
     course_path = get_course_path_or_404(course_name)
     lectures = list_lectures(course_name)

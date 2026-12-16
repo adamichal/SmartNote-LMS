@@ -4,7 +4,7 @@ from pathlib import Path
 
 import fitz
 
-from backend.services.job_status import log_pipeline, write_job_status
+from backend.services.processing.job_status import log_pipeline, write_job_status
 
 RENDER_MATRIX = fitz.Matrix(2, 2)
 PREVIEW_CHARS = 140

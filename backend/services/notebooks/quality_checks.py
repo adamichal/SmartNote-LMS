@@ -10,14 +10,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
-from backend.services.filesystem import parse_lecture_folder
-from backend.services.job_status import log_pipeline
-from backend.services.notebook_coverage import (
+from backend.services.notebooks.coverage import (
     _load_manifest,
     content_slides,
     is_presentation_pdf,
 )
-from backend.services.notebook_images import is_non_content_slide
+from backend.services.notebooks.images import is_non_content_slide
+from backend.services.processing.job_status import log_pipeline
+from backend.services.storage.filesystem import parse_lecture_folder
 
 REPORT_FILENAME = "quality_report.json"
 
@@ -179,7 +179,7 @@ _IMAGE_REF = re.compile(r"!\[[^\]]*\]\(([^)\s]+)\)")
 
 
 def check_images(lecture_path: Path, notebook: str) -> dict:
-    from backend.services.notebook import normalize_image_filename
+    from backend.services.notebooks.notebook import normalize_image_filename
 
     images_dir = lecture_path / "extracted_images"
     entries = _load_manifest(lecture_path)
@@ -287,7 +287,7 @@ def _read(path: Path) -> str:
 
 def _shared_materials_text(course_path: Path) -> str:
     # same files and layout as course_context, but never writes its text cache
-    from backend.services.course_context import (
+    from backend.services.storage.course_context import (
         ALLOWED_EXTENSIONS,
         _cache_path,
         _extract_pdf_text,
@@ -321,7 +321,7 @@ def _course_context_as_gemini_saw_it(lecture_path: Path) -> tuple[str, str]:
     writes a text cache into course_materials/ and looks courses up by name.
     """
     from backend.config import COURSE_CONTEXT_MAX_CHARS
-    from backend.services.course_context import _extract_summary_from_notebook
+    from backend.services.storage.course_context import _extract_summary_from_notebook
 
     course_path = lecture_path.parent
     parsed = parse_lecture_folder(lecture_path.name)
@@ -404,8 +404,8 @@ def overall_level(coverage: dict, images: dict, numbers: dict) -> str:
 
 def run_quality_checks(lecture_path: Path, sources: dict | None = None) -> dict:
     """Build the report without writing anything."""
-    from backend.services.notebook_quality import structure_warnings
-    from backend.services.prompt_version import get_lecture_prompt_version
+    from backend.services.ai.prompt_version import get_lecture_prompt_version
+    from backend.services.notebooks.draft_quality import structure_warnings
 
     notebook = _read(lecture_path / "final_notebook.md")
     if sources is None:

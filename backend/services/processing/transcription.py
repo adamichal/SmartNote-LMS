@@ -2,7 +2,7 @@ import shutil
 from pathlib import Path
 
 from backend.config import WHISPER_COMPUTE_TYPE, WHISPER_DEVICE, WHISPER_MODEL
-from backend.services.job_status import log_pipeline, write_job_status
+from backend.services.processing.job_status import log_pipeline, write_job_status
 
 _model = None
 

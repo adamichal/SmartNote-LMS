@@ -6,10 +6,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import COURSES_BASE_PATH
 from backend.routers import agent, courses, files, lectures, uploads
-from backend.services.export import check_pdf_export_available
-from backend.services.ffmpeg_utils import verify_ffmpeg_on_startup
-from backend.services.gemini_utils import verify_gemini_on_startup
-from backend.services.job_status import recover_interrupted_jobs
+from backend.services.ai.gemini_utils import verify_gemini_on_startup
+from backend.services.notebooks.export import check_pdf_export_available
+from backend.services.processing.ffmpeg_utils import verify_ffmpeg_on_startup
+from backend.services.processing.job_status import recover_interrupted_jobs
 
 logging.basicConfig(level=logging.INFO)
 

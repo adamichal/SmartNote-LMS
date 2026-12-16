@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from backend.services.notebook_images import is_non_content_slide
+from backend.services.notebooks.images import is_non_content_slide
 
 _PRESENTATION_HEADER = re.compile(r"^###\s+(.+)$", re.MULTILINE)
 _PDF_PAGE_HEADER = re.compile(r"^--- PDF page \d+ \(([^)]+)\) ---$", re.MULTILINE)

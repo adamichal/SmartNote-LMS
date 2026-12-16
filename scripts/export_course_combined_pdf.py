@@ -11,7 +11,7 @@ if str(PROJECT_ROOT) not in sys.path:
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-from backend.services.export import (
+from backend.services.notebooks.export import (
     export_course_exam_summaries_combined_pdf,
     export_course_notebooks_combined_pdf,
 )

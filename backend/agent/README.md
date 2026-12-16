@@ -76,7 +76,7 @@ First run, 15.12.2026: course "Software Project Management" (13 lecture notebook
 ## Tests
 
 ```
-pytest backend/agent
+pytest tests/agent
 ```
 
 Tests run the real loop and tools against a small fixture course with a scripted fake model: section splitting, Hebrew search, quote checking, error handling, self-correction, and the step limit.

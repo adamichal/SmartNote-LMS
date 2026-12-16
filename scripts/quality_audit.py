@@ -15,12 +15,12 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 from backend.config import COURSES_BASE_PATH
-from backend.services.filesystem import parse_lecture_folder
-from backend.services.quality_checks import (
+from backend.services.notebooks.quality_checks import (
     MIN_SLIDES_FOR_LEVEL,
     run_quality_checks,
     write_quality_report,
 )
+from backend.services.storage.filesystem import parse_lecture_folder
 
 CSV_COLUMNS = [
     "course", "lecture", "prompt_version", "prompt_version_inferred", "level", "coverage",

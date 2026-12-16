@@ -18,11 +18,11 @@ SmartNote is a local-first web app built to replace a tedious task: sitting thro
 
 ## Highlights
 
-- **End-to-end pipeline.** FFmpeg audio extraction, offline Hebrew speech-to-text (Whisper), slide rasterizing, and Gemini synthesis into a Markdown notebook with slide images, math and diagrams.
+- **End-to-end pipeline.** FFmpeg audio extraction, offline Hebrew speech-to-text (Whisper), slide rasterizing, and Gemini synthesis into a Markdown notebook with slide images and math.
 - **Resumable and parallel.** Up to 3 lectures process at once in a background pool. Each stage is resumable: fix an input and retry from where it failed.
 - **Study agent.** A tool-calling agent (hand-written loop over Gemini function calling, BM25 retrieval) that builds quizzes and grades answers. Every question and grade must quote the notebook word for word, and that is checked in code. Comes with an eval set and a non-agent baseline. [Details](backend/agent/README.md)
 - **Quality checks.** Automatic checks on finished notebooks: slide coverage, image grounding, numbers that don't appear in the sources, with an audit script that measures what they catch.
-- **Editing and export.** WYSIWYG editor (Markdown ⇄ HTML, KaTeX, Mermaid) and RTL-correct DOCX and PDF export.
+- **Editing and export.** WYSIWYG editor (Markdown ⇄ HTML, KaTeX math) and RTL-correct DOCX and PDF export.
 
 ## How it works
 
@@ -90,7 +90,7 @@ SmartNote-LMS/
 
 ## Getting started
 
-**Prerequisites:** Python 3.11+, Node.js 18+, FFmpeg, and a [Gemini API key](https://aistudio.google.com/apikey).
+**Prerequisites:** Python 3.11+, Node.js 20.19+ or 22.12+, FFmpeg, and a [Gemini API key](https://aistudio.google.com/apikey).
 
 ```powershell
 # 1. Settings

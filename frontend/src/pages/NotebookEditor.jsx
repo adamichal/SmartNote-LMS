@@ -7,11 +7,11 @@ import {
   getNotebook,
   saveNotebook,
 } from "../api/client";
-import MarkdownPreview from "../components/MarkdownPreview";
-import NotebookToc from "../components/NotebookToc";
+import MarkdownPreview from "../components/notebook/MarkdownPreview";
+import NotebookToc from "../components/notebook/NotebookToc";
 import { Alert, Button, Menu, PageHeader, Tabs } from "../components/ui";
-import VisualNotebookEditor from "../components/VisualNotebookEditor";
-import { estimateReadingMinutes, extractHeadings } from "../utils/notebookMeta";
+import VisualNotebookEditor from "../components/notebook/VisualNotebookEditor";
+import { estimateReadingMinutes, extractHeadings } from "../utils/notebook/notebookMeta";
 import { copyNotebookToWord, downloadNotebookDocx, getWordExportFont, setWordExportFont, WORD_FONTS } from "../utils/wordExport";
 import "katex/dist/katex.min.css";
 

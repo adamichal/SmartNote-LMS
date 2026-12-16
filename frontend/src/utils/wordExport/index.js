@@ -1,7 +1,7 @@
 import JSZip from "jszip";
 import { getNotebook } from "../../api/client";
-import { formatNotebookContent } from "../notebookFormat";
-import { prepareMarkdownForDisplay } from "../markdownImages";
+import { formatNotebookContent } from "../notebook/notebookFormat";
+import { prepareMarkdownForDisplay } from "../notebook/markdownImages";
 import { buildDocxBlob } from "./docxBuilder";
 import { resolveBlockImages } from "./imageResolver";
 import { normalizeMarkdownForWordExport } from "./normalizeMarkdown";

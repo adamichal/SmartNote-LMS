@@ -11,7 +11,7 @@ if str(PROJECT_ROOT) not in sys.path:
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-from backend.services.exam_summary import regenerate_course_exam_summaries
+from backend.services.ai.exam_summary import regenerate_course_exam_summaries
 from backend.services.export import export_course_exam_summaries_combined_pdf
 
 

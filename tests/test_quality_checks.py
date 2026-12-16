@@ -2,7 +2,7 @@ import json
 
 from conftest import GOOD_NOTEBOOK
 
-from backend.services.quality_checks import (
+from backend.services.quality.quality_checks import (
     REPORT_FILENAME,
     _notebook_numbers,
     _word_found,

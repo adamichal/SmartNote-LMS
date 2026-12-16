@@ -11,7 +11,7 @@ if str(PROJECT_ROOT) not in sys.path:
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-from backend.services.notebook_sections import augment_course_notebook_sections
+from backend.services.ai.notebook_sections import augment_course_notebook_sections
 
 
 def main() -> None:

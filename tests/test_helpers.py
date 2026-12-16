@@ -1,6 +1,6 @@
 import pytest
 
-from backend.services import exam_summary, gemini
+from backend.services.ai import exam_summary, gemini
 from backend.services.filesystem import parse_lecture_folder
 
 

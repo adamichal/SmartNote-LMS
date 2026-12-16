@@ -16,7 +16,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 from backend.config import COURSES_BASE_PATH
 from backend.services.filesystem import parse_lecture_folder
-from backend.services.quality_checks import (
+from backend.services.quality.quality_checks import (
     MIN_SLIDES_FOR_LEVEL,
     run_quality_checks,
     write_quality_report,

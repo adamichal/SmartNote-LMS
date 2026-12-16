@@ -12,7 +12,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from backend.services.filesystem import get_course_path_or_404, list_lectures
-from backend.services.pipeline import run_ai_only_pipeline
+from backend.services.pipeline.pipeline import run_ai_only_pipeline
 
 
 def main() -> None:

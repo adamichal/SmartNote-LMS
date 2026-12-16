@@ -22,8 +22,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 from backend.services.filesystem import parse_lecture_folder
-from backend.services.notebook_coverage import content_slides
-from backend.services.quality_checks import (
+from backend.services.quality.notebook_coverage import content_slides
+from backend.services.quality.quality_checks import (
     _word_found,
     _word_index,
     check_slide_coverage,

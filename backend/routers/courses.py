@@ -17,10 +17,11 @@ from backend.models.schemas import (
     LectureCreate,
     LectureResponse,
 )
-from backend.services import course_context, pipeline_runner
 from backend.services import export as export_service
 from backend.services import filesystem as fs
+from backend.services.ai import course_context
 from backend.services.filesystem import parse_lecture_folder
+from backend.services.pipeline import pipeline_runner
 
 router = APIRouter(prefix="/api/courses", tags=["courses"])
 

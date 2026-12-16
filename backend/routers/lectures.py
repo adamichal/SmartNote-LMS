@@ -13,8 +13,10 @@ from backend.models.schemas import (
     NotebookUpdate,
 )
 from backend.services import export as export_service
-from backend.services import job_status, notebook, pipeline_runner
 from backend.services.filesystem import get_lecture_path, get_lecture_sources
+from backend.services.notebooks import notebook
+from backend.services.pipeline import pipeline_runner
+from backend.services.storage import job_status
 
 router = APIRouter(prefix="/api/courses/{course_name}/lectures", tags=["lectures"])
 
@@ -107,7 +109,7 @@ async def save_notebook(course_name: str, lecture_id: str, body: NotebookUpdate)
 async def get_exam_summary(course_name: str, lecture_id: str):
     lecture_path = get_lecture_path(course_name, lecture_id)
     try:
-        from backend.services.exam_summary import read_exam_summary
+        from backend.services.ai.exam_summary import read_exam_summary
 
         content = read_exam_summary(lecture_path)
     except FileNotFoundError as exc:
@@ -123,10 +125,10 @@ async def generate_exam_summary_endpoint(course_name: str, lecture_id: str):
         raise HTTPException(status_code=409, detail=LECTURE_BUSY_MESSAGE)
     try:
         notebook_content = notebook.read_notebook(lecture_path)
-        from backend.services.exam_summary import refresh_exam_summary
+        from backend.services.ai.exam_summary import refresh_exam_summary
 
         refresh_exam_summary(lecture_path, notebook_content)
-        from backend.services.exam_summary import read_exam_summary
+        from backend.services.ai.exam_summary import read_exam_summary
 
         content = read_exam_summary(lecture_path)
     except FileNotFoundError as exc:

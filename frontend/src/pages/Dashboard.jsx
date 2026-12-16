@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { createCourse, deleteCourse, getCourses } from "../api/client";
 import ConfirmDialog from "../components/ConfirmDialog";
-import CourseCard from "../components/CourseCard";
-import NewCourseModal from "../components/NewCourseModal";
+import CourseCard from "../components/course/CourseCard";
+import NewCourseModal from "../components/course/NewCourseModal";
 import { Alert, Button, Card, EmptyState, PageHeader, Skeleton } from "../components/ui";
 
 export default function Dashboard() {

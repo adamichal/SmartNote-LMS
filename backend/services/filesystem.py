@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import HTTPException
 
 from backend.config import COURSES_BASE_PATH
-from backend.services import files as file_service
+from backend.services.storage import files as file_service
 
 INVALID_NAME_CHARS = re.compile(r'[<>:"/\\|?*\x00]')
 LECTURE_FOLDER_PATTERN = re.compile(r"^(\d{2})_(.+)$")
@@ -88,7 +88,7 @@ def create_course(name: str) -> dict:
     if course_path.exists():
         raise HTTPException(status_code=409, detail="Course already exists")
     course_path.mkdir(parents=True, exist_ok=False)
-    from backend.services.course_context import ensure_course_materials_dir
+    from backend.services.ai.course_context import ensure_course_materials_dir
 
     ensure_course_materials_dir(course_path)
     return {"name": safe_name, "lecture_count": 0}
@@ -175,8 +175,8 @@ def create_lecture(
     media_path: str | None = None,
     pdf_path: str | None = None,
 ) -> dict:
-    from backend.services import uploads as upload_service
-    from backend.services.lecture_sources import write_sources_manifest
+    from backend.services.storage import uploads as upload_service
+    from backend.services.storage.lecture_sources import write_sources_manifest
 
     course_path = get_course_path_or_404(course_name)
     folder_name = lecture_folder_name(number, topic)
@@ -360,7 +360,10 @@ def create_lecture(
 
 
 def get_lecture_sources(course_name: str, lecture_id: str) -> dict:
-    from backend.services.lecture_sources import scan_lecture_sources, sources_summary
+    from backend.services.storage.lecture_sources import (
+        scan_lecture_sources,
+        sources_summary,
+    )
 
     lecture_path = get_lecture_path(course_name, lecture_id)
     data = scan_lecture_sources(lecture_path)

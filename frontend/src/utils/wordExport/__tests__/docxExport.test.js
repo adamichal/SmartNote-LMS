@@ -3,7 +3,7 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
-import { prepareMarkdownForDisplay } from "../../markdownImages";
+import { prepareMarkdownForDisplay } from "../../notebook/markdownImages";
 import { buildDocxBlob } from "../docxBuilder";
 import { normalizeMarkdownForWordExport } from "../normalizeMarkdown";
 import { parseNotebookMarkdown } from "../parseMarkdown";

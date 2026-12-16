@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { createLecture, deleteLecture, exportCourseExamSummariesPdf, exportCourseNotebooksPdf, exportCourseNotebooksZip, getLectures, retryAllLecturesAi } from "../api/client";
 import ConfirmDialog from "../components/ConfirmDialog";
-import CourseContextPanel from "../components/CourseContextPanel";
-import LectureSourcesPanel from "../components/LectureSourcesPanel";
-import NewLectureForm from "../components/NewLectureForm";
-import StatusBadge from "../components/StatusBadge";
+import CourseContextPanel from "../components/course/CourseContextPanel";
+import LectureSourcesPanel from "../components/lecture/LectureSourcesPanel";
+import NewLectureForm from "../components/lecture/NewLectureForm";
+import StatusBadge from "../components/lecture/StatusBadge";
 import { Alert, Button, Card, EmptyState, Icon, Menu, PageHeader, Skeleton } from "../components/ui";
 import { downloadCourseNotebooksDocxZip, getWordExportFont } from "../utils/wordExport";
 

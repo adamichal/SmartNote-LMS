@@ -9,7 +9,7 @@ export default function CourseCard({ course, onDelete }) {
         to={`/courses/${encodeURIComponent(course.name)}`}
         className="block p-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600"
       >
-        <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+        <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gold-100 text-gold-700">
           <Icon name="book" size={22} />
         </span>
         <h2 className="text-lg font-bold text-slate-900">{course.name}</h2>

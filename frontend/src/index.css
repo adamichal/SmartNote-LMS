@@ -3,16 +3,25 @@
 /* Design tokens: one brand colour (the notebook blue) + slate neutrals.
    Use them as Tailwind classes: bg-brand-600, text-brand-700, ring-brand-200 ... */
 @theme {
-  --color-brand-50: #f2f6fb;
-  --color-brand-100: #e1eaf5;
-  --color-brand-200: #c4d6ea;
-  --color-brand-300: #98b7d9;
-  --color-brand-400: #6a93c3;
-  --color-brand-500: #4a7ab0;
-  --color-brand-600: #3b6ea5;
-  --color-brand-700: #2f5a87;
-  --color-brand-800: #284a6e;
-  --color-brand-900: #1e3a5f;
+  /* Navy + gold, from Michal's palette (Adobe Color theme, 16.12). */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dae7ff;
+  --color-brand-200: #b0ccff;
+  --color-brand-300: #86a9e8;
+  --color-brand-400: #5a82cc;
+  --color-brand-500: #3461b0;
+  --color-brand-600: #1c4694;
+  --color-brand-700: #1a3c7e;
+  --color-brand-800: #263d69;
+  --color-brand-900: #212b3f;
+  --color-gold-50: #fff8e8;
+  --color-gold-100: #fff0cf;
+  --color-gold-200: #fada93;
+  --color-gold-300: #e9bf62;
+  --color-gold-500: #b8892c;
+  --color-gold-600: #946e1c;
+  --color-gold-700: #7a5b20;
+  --color-gold-800: #614e26;
   --font-sans: "Assistant", "Segoe UI", Arial, sans-serif;
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow-card-hover: 0 4px 16px rgba(15, 23, 42, 0.08);
@@ -21,11 +30,11 @@
 :root {
   --font-sans: "Assistant", "Segoe UI", Arial, sans-serif;
   --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
-  --app-bg: #f8fafc;
+  --app-bg: #fbfaf7;
   --paper-shadow: 0 8px 32px rgba(15, 23, 42, 0.05);
-  --accent: #3b6ea5;
-  --accent-soft: #eff6ff;
-  --accent-muted: #bfdbfe;
+  --accent: #1c4694;
+  --accent-soft: #eef4ff;
+  --accent-muted: #b0ccff;
   --ink: #000000;
   --ink-soft: #334155;
   --paper: #ffffff;
@@ -33,12 +42,12 @@
   --reading-size: 1.25rem;
   --reading-leading: 2;
 
-  --tone-blue: #3b6ea5;
-  --tone-blue-bg: #eff6ff;
-  --tone-blue-ink: #1e3a5f;
-  --tone-blue-light: #5b8ec4;
-  --tone-purple-bg: #f3eef8;
-  --tone-purple-ink: #5b4b7a;
+  --tone-blue: #1c4694;
+  --tone-blue-bg: #eef4ff;
+  --tone-blue-ink: #212b3f;
+  --tone-blue-light: #5a82cc;
+  --tone-purple-bg: #fff8e8; /* definitions + quotes: gold tint */
+  --tone-purple-ink: #614e26;
   --tone-green-bg: #e8f5ec;
   --tone-green-ink: #1a5c34;
   --tone-pink-bg: #fff0f5;
@@ -52,7 +61,7 @@ body {
 }
 
 ::selection {
-  background: rgba(59, 110, 165, 0.2);
+  background: rgba(28, 70, 148, 0.2);
   color: var(--ink);
 }
 
@@ -77,7 +86,7 @@ body {
 }
 
 .btn-primary:hover {
-  background: #2f5a87;
+  background: #1a3c7e;
 }
 
 .btn-primary:disabled {
@@ -171,7 +180,7 @@ body {
   content: "";
   display: block;
   height: 3px;
-  background: var(--tone-blue);
+  background: var(--color-gold-500);
 }
 
 .notebook-content {
@@ -326,14 +335,14 @@ body {
 .notebook-content blockquote {
   margin: 1.25rem 0;
   padding: 0.85rem 1rem;
-  border-right: 3px solid #c4b5d8;
+  border-right: 3px solid #fada93;
   background: var(--tone-purple-bg);
   border-radius: 0.4rem;
   color: var(--tone-purple-ink);
 }
 
 .notebook-definition {
-  border-color: #c4b5d8;
+  border-color: #fada93;
   background: var(--tone-purple-bg);
   color: var(--tone-purple-ink);
 }
@@ -516,13 +525,13 @@ body {
   color: var(--tone-blue);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgba(59, 110, 165, 0.35);
+  text-decoration-color: rgba(28, 70, 148, 0.35);
   text-underline-offset: 3px;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .notebook-content a:hover {
-  color: #2f5a87;
+  color: #1a3c7e;
   text-decoration-color: rgba(47, 90, 135, 0.5);
 }
 
@@ -904,7 +913,7 @@ body {
 }
 
 .notebook-editor-header__back:hover {
-  color: #2f5a87;
+  color: #1a3c7e;
 }
 
 .notebook-editor-header__title {

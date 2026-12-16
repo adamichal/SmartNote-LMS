@@ -1,12 +1,82 @@
 [
-  {"topic": "הנתיב הקריטי ותרשים PERT", "expected_lecture": "05_"},
-  {"topic": "הערכת שלוש נקודות ומודל COCOMO", "expected_lecture": "05_"},
-  {"topic": "עלות מחזור החיים (LCC)", "expected_lecture": "07_"},
-  {"topic": "ערך נוכחי נקי (NPV) והיוון", "expected_lecture": "07_"},
-  {"topic": "שיטת הערך המזוכה (Earned Value)", "expected_lecture": "08_"},
-  {"topic": "מטריצת סיכונים ואסטרטגיות תגובה לסיכון", "expected_lecture": "09_"},
-  {"topic": "ניהול תכולה ו-WBS", "expected_lecture": "04_"},
-  {"topic": "מתודולוגיות פיתוח", "expected_lecture": "11_"},
-  {"topic": "פוטוסינתזה בצמחים", "expected_lecture": null},
-  {"topic": "מלחמת העולם השנייה", "expected_lecture": null}
+ {
+  "course": "ניהול פרוייקטי תוכנה",
+  "topic": "הנתיב הקריטי ותרשים PERT",
+  "expected_lecture": "05_"
+ },
+ {
+  "course": "ניהול פרוייקטי תוכנה",
+  "topic": "הערכת שלוש נקודות ומודל COCOMO",
+  "expected_lecture": "05_"
+ },
+ {
+  "course": "ניהול פרוייקטי תוכנה",
+  "topic": "עלות מחזור החיים (LCC)",
+  "expected_lecture": "07_"
+ },
+ {
+  "course": "ניהול פרוייקטי תוכנה",
+  "topic": "ערך נוכחי נקי (NPV) והיוון",
+  "expected_lecture": "07_"
+ },
+ {
+  "course": "ניהול פרוייקטי תוכנה",
+  "topic": "שיטת הערך המזוכה (Earned Value)",
+  "expected_lecture": "08_"
+ },
+ {
+  "course": "ניהול פרוייקטי תוכנה",
+  "topic": "מטריצת סיכונים ואסטרטגיות תגובה לסיכון",
+  "expected_lecture": "09_"
+ },
+ {
+  "course": "ניהול פרוייקטי תוכנה",
+  "topic": "ניהול תכולה ו-WBS",
+  "expected_lecture": "04_"
+ },
+ {
+  "course": "ניהול פרוייקטי תוכנה",
+  "topic": "מתודולוגיות פיתוח",
+  "expected_lecture": "11_"
+ },
+ {
+  "course": "ניהול פרוייקטי תוכנה",
+  "topic": "פוטוסינתזה בצמחים",
+  "expected_lecture": null
+ },
+ {
+  "course": "ניהול פרוייקטי תוכנה",
+  "topic": "מלחמת העולם השנייה",
+  "expected_lecture": null
+ },
+ {
+  "course": "כלכלה",
+  "topic": "עקומת התמורה",
+  "expected_lecture": "01_"
+ },
+ {
+  "course": "כלכלה",
+  "topic": "עודף הצרכן ועודף היצרן",
+  "expected_lecture": "05_"
+ },
+ {
+  "course": "כלכלה",
+  "topic": "התערבות הממשלה בשוק",
+  "expected_lecture": "06_"
+ },
+ {
+  "course": "כלכלה",
+  "topic": "כשלי שוק",
+  "expected_lecture": "07_"
+ },
+ {
+  "course": "כלכלה",
+  "topic": "המודל הקיינסיאני לקביעת התוצר",
+  "expected_lecture": "09_"
+ },
+ {
+  "course": "כלכלה",
+  "topic": "ניהול סיכונים בפרויקט תוכנה",
+  "expected_lecture": null
+ }
 ]

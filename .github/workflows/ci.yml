@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      # Only what the linter and tests need: Whisper, FFmpeg and Playwright are not used by them.
-      - run: pip install ruff pytest python-dotenv "google-genai>=2.9,<4"
+      # Only what the linter and tests need (PyMuPDF for the quality checks); not Whisper, FFmpeg or Playwright.
+      - run: pip install ruff pytest python-dotenv PyMuPDF "google-genai>=2.9,<4"
       - run: ruff check .
-      - run: pytest backend/agent -q
+      - run: pytest -q

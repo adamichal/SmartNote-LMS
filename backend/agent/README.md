@@ -46,7 +46,7 @@ python -m backend.agent.eval.run_eval --course "ניהול פרוייקטי תו
 - *refused off-topic*: for topics outside the course, the agent should create no questions
 - steps, self-corrections, time
 
-**Grading cases** (`eval/grading_cases.json`): 20 hand-labeled student answers (correct / partial / incorrect) to 7 questions.
+**Grading cases** (`eval/grading_cases.json`): 20 labeled student answers (correct / partial / incorrect) to 7 questions. The first labels were drafted with an AI assistant; they are being re-labeled blind by hand.
 - *accuracy*: agent verdict equals the label
 - *binary accuracy*: did it at least separate fully correct answers from the rest
 - confusion matrix, to see *which* mistakes it makes (for example, being too generous with partial answers)
@@ -55,7 +55,23 @@ Results are written to `eval/results/` (git-ignored, since they quote course not
 
 ### Results
 
-_To be filled in after the first run._
+First run, 15.12.2026: course "Software Project Management" (13 lecture notebooks, 234 sections), Gemini, `--pause 4`.
+
+| Quiz | Result |
+|---|---|
+| Cases passed | 10/10 |
+| Questions from the expected lecture | 24/24 |
+| Quotes found in the cited section | 24/24 |
+| Off-topic topics refused | 2/2 |
+| Avg. tool calls / time per quiz | 7.6 / 55 s |
+| Self-corrections | 0 |
+
+| Grading | Result |
+|---|---|
+| Accuracy (3 classes) | 20/20 |
+| Confusion matrix | all on the diagonal (7 correct, 6 partial, 7 incorrect) |
+
+**What this does and doesn't show.** It's one run on one course, and most answers in the grading set are clearly right or clearly wrong, so the set is too easy to tell good graders from great ones. The run had no self-corrections, so it didn't exercise the quote-rejection path (that path is covered by unit tests). Next: harder borderline answers, a second course, and repeated runs to measure variance.
 
 ## Tests
 

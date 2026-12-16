@@ -112,3 +112,19 @@ def test_grade_is_recorded_with_grounded_quote():
     t = tools()
     grade_answer(t, "מהן אסטרטגיות התגובה?", "חמיקה, אימוץ והקטנה", llm_factory=lambda *_: llm)
     assert t.grade is not None and t.grade.verdict == "partial"
+
+
+def test_gemini_adapter_formats_tool_results():
+    """Covers the Gemini-specific code that the fake model skips (no API call)."""
+    from google.genai import types
+
+    from backend.agent.llm import GeminiLLM
+
+    llm = GeminiLLM.__new__(GeminiLLM)  # skip __init__: it needs an API key
+    llm.types, llm.history = types, []
+    llm.add_tool_results([(ToolCall("search_notes", {"query": "x"}, id="call-1"), {"results": []})])
+
+    part = llm.history[0].parts[0]
+    assert part.function_response.name == "search_notes"
+    assert part.function_response.id == "call-1"
+    assert part.function_response.response == {"results": []}

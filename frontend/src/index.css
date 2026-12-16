@@ -699,8 +699,8 @@ body {
 }
 
 .stage-card--active {
-  border-color: #dcc9b6;
-  background: #f7f3ed;
+  border-color: var(--color-brand-200);
+  background: var(--color-brand-50);
 }
 
 .stage-card--done {
@@ -904,30 +904,3 @@ body {
   border: 0;
 }
 
-.notebook-editor-header__back {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--tone-blue);
-  transition: color 0.15s ease;
-}
-
-.notebook-editor-header__back:hover {
-  color: #1a3c7e;
-}
-
-.notebook-editor-header__title {
-  margin: 0.5rem 0 0.25rem;
-  font-family: var(--font-sans);
-  font-size: 1.65rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #0f172a;
-}
-
-.notebook-editor-header__meta {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: #64748b;
-}

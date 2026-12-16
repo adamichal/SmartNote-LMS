@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import {
   exportNotebook,
   generateExamSummary,
@@ -9,6 +9,7 @@ import {
 } from "../api/client";
 import MarkdownPreview from "../components/MarkdownPreview";
 import NotebookToc from "../components/NotebookToc";
+import { Alert, Button, Menu, PageHeader, Tabs } from "../components/ui";
 import VisualNotebookEditor from "../components/VisualNotebookEditor";
 import { estimateReadingMinutes, extractHeadings } from "../utils/notebookMeta";
 import { copyNotebookToWord, downloadNotebookDocx, getWordExportFont, setWordExportFont, WORD_FONTS } from "../utils/wordExport";
@@ -267,147 +268,116 @@ export default function NotebookEditor() {
 
   return (
     <div className="flex h-[calc(100vh-5.5rem)] flex-col">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
-        <div className="notebook-editor-header">
-          <Link
-            to={`/courses/${encodeURIComponent(decodedCourse)}`}
-            className="notebook-editor-header__back"
-          >
-            ← {decodedCourse}
-          </Link>
-          <h1 className="notebook-editor-header__title">
-            {viewMode === "notebook" ? "מחברת לימוד" : "סיכום למבחן"}
-          </h1>
-          <p className="notebook-editor-header__meta">
-            {decodedLecture.replace(/_/g, " ")} · כ-
-            {viewMode === "notebook" ? readingMinutes : summaryReadingMinutes} דקות קריאה
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-lg border border-slate-300 bg-white p-0.5">
-            <button
-              type="button"
-              onClick={() => setViewMode("notebook")}
-              className={`rounded-md px-3 py-1.5 text-sm ${
-                viewMode === "notebook"
-                  ? "bg-brand-600 text-white"
-                  : "text-slate-600 hover:bg-slate-50"
-              }`}
-            >
-              מחברת מלאה
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("summary")}
-              className={`rounded-md px-3 py-1.5 text-sm ${
-                viewMode === "summary"
-                  ? "bg-brand-600 text-white"
-                  : "text-slate-600 hover:bg-slate-50"
-              }`}
-            >
-              סיכום למבחן
-            </button>
-          </div>
-          {viewMode === "notebook" && (
-            <>
-          <label className="flex items-center gap-2 text-sm text-slate-600">
-            <span>פונט Word:</span>
-            <select
-              value={wordFontId}
-              onChange={handleWordFontChange}
-              className="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm"
-              title="פונט לייצוא והעתקה ל-Word"
-            >
-              {Object.values(WORD_FONTS).map((font) => (
-                <option key={font.id} value={font.id}>
-                  {font.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex items-center gap-2 text-sm text-slate-600">
-            <input
-              type="checkbox"
-              checked={wordIncludeImages}
-              onChange={(event) => setWordIncludeImages(event.target.checked)}
+      <PageHeader
+        back={{ to: `/courses/${encodeURIComponent(decodedCourse)}`, label: decodedCourse }}
+        title={viewMode === "notebook" ? "מחברת לימוד" : "סיכום למבחן"}
+        subtitle={`${decodedLecture.replace(/_/g, " ")} · כ-${
+          viewMode === "notebook" ? readingMinutes : summaryReadingMinutes
+        } דקות קריאה`}
+        actions={
+          <>
+            <Tabs
+              label="תצוגה"
+              value={viewMode}
+              onChange={setViewMode}
+              options={[
+                { value: "notebook", label: "מחברת מלאה" },
+                { value: "summary", label: "סיכום למבחן" },
+              ]}
             />
-            <span>כלול תמונות ב-Word</span>
-          </label>
-          <button
-            type="button"
-            onClick={() => setFocusMode((value) => !value)}
-            className={`btn-secondary ${focusMode ? "ring-2 ring-brand-300" : ""}`}
-            title="הסתר סרגל כלים ותוכן עניינים לקריאה נוחה"
-          >
-            {focusMode ? "יציאה ממצב קריאה" : "מצב קריאה"}
-          </button>
-          <button
-            type="button"
-            onClick={handleSave}
-            disabled={saving || !isDirty}
-            className="btn-primary"
-          >
-            {saving ? "שומר..." : "שמור"}
-          </button>
-          <button
-            type="button"
-            onClick={handleCopyToWord}
-            disabled={copyingToWord || loading}
-            className="btn-secondary"
-            title="מעתיק עם נוסחאות MathML להדבקה ישירה ב-Word"
-          >
-            {copyingToWord ? "מעתיק..." : "העתק ל-Word"}
-          </button>
-          <button
-            type="button"
-            onClick={() => handleExport("pdf")}
-            disabled={Boolean(exporting) || isDirty}
-            className="btn-secondary"
-          >
-            {exporting === "pdf" ? "מייצא..." : "ייצוא PDF"}
-          </button>
-          <button
-            type="button"
-            onClick={() => handleExport("docx")}
-            disabled={Boolean(exporting) || loading}
-            className="btn-secondary"
-            title="ייצוא Word עם עברית RTL ונוסחאות — ללא Pandoc"
-          >
-            {exporting === "docx" ? "מייצא..." : "הורד Word"}
-          </button>
-          <button
-            type="button"
-            onClick={() => handleExport("md")}
-            disabled={Boolean(exporting) || isDirty}
-            className="btn-secondary"
-          >
-            {exporting === "md" ? "מייצא..." : "MD"}
-          </button>
-            </>
-          )}
-          {viewMode === "summary" && (
-            <>
-              <button
-                type="button"
-                onClick={handleGenerateSummary}
-                disabled={generatingSummary || loading}
-                className="btn-primary"
-              >
-                {generatingSummary ? "מייצר..." : summaryAvailable ? "רענן סיכום" : "צור סיכום"}
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadSummaryMd}
-                disabled={!summaryContent}
-                className="btn-secondary"
-              >
-                הורד MD
-              </button>
-            </>
-          )}
-        </div>
-      </div>
+            {viewMode === "notebook" && (
+              <>
+                <Button
+                  variant="ghost"
+                  onClick={() => setFocusMode((value) => !value)}
+                  aria-pressed={focusMode}
+                  className={focusMode ? "bg-brand-50 text-brand-700" : undefined}
+                  title="הסתר סרגל כלים ותוכן עניינים לקריאה נוחה"
+                >
+                  {focusMode ? "יציאה ממצב קריאה" : "מצב קריאה"}
+                </Button>
+                <Menu
+                  icon="download"
+                  label={copyingToWord ? "מעתיק..." : exporting ? "מייצא..." : "ייצוא"}
+                  loading={copyingToWord || Boolean(exporting)}
+                  disabled={copyingToWord || Boolean(exporting) || loading}
+                  items={[
+                    {
+                      label: "העתק ל-Word",
+                      description: "עם נוסחאות, להדבקה ישירה במסמך",
+                      onClick: handleCopyToWord,
+                    },
+                    {
+                      label: "הורד Word",
+                      description: "קובץ docx בעברית מימין לשמאל",
+                      onClick: () => handleExport("docx"),
+                    },
+                    "divider",
+                    {
+                      label: "ייצוא PDF",
+                      description: isDirty ? "יש לשמור קודם" : "מוכן להדפסה",
+                      disabled: isDirty,
+                      onClick: () => handleExport("pdf"),
+                    },
+                    {
+                      label: "Markdown",
+                      description: isDirty ? "יש לשמור קודם" : "קובץ md גולמי",
+                      disabled: isDirty,
+                      onClick: () => handleExport("md"),
+                    },
+                  ]}
+                >
+                  <div className="space-y-2 px-3 py-2">
+                    <label className="flex items-center justify-between gap-3 text-xs text-slate-600">
+                      <span>פונט ב-Word</span>
+                      <select
+                        value={wordFontId}
+                        onChange={handleWordFontChange}
+                        className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs"
+                      >
+                        {Object.values(WORD_FONTS).map((font) => (
+                          <option key={font.id} value={font.id}>
+                            {font.label}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="flex items-center gap-2 text-xs text-slate-600">
+                      <input
+                        type="checkbox"
+                        checked={wordIncludeImages}
+                        onChange={(event) => setWordIncludeImages(event.target.checked)}
+                        className="accent-brand-600"
+                      />
+                      <span>לכלול תמונות ב-Word</span>
+                    </label>
+                  </div>
+                  <div className="my-1 h-px bg-slate-100" />
+                </Menu>
+                <Button variant="primary" onClick={handleSave} disabled={!isDirty} loading={saving} title="Ctrl+S">
+                  {saving ? "שומר..." : "שמור"}
+                </Button>
+              </>
+            )}
+            {viewMode === "summary" && (
+              <>
+                <Button variant="secondary" icon="download" onClick={handleDownloadSummaryMd} disabled={!summaryContent}>
+                  הורד MD
+                </Button>
+                <Button
+                  variant="primary"
+                  icon="sparkles"
+                  onClick={handleGenerateSummary}
+                  disabled={loading}
+                  loading={generatingSummary}
+                >
+                  {generatingSummary ? "מייצר..." : summaryAvailable ? "רענן סיכום" : "צור סיכום"}
+                </Button>
+              </>
+            )}
+          </>
+        }
+      />
 
       {loading && (
         <div className="space-y-4 p-2" aria-busy="true" aria-label="טוען מחברת">
@@ -424,13 +394,11 @@ export default function NotebookEditor() {
           <div className="h-4 w-2/3 animate-pulse rounded bg-slate-100" />
         </div>
       )}
-      {loadError && <p className="flash-message flash-message--error mb-4">{loadError}</p>}
-      {actionError && <p className="flash-message flash-message--error mb-4">{actionError}</p>}
-      {message && <p className="flash-message flash-message--success mb-4">{message}</p>}
+      {loadError && <Alert tone="error" className="mb-4">{loadError}</Alert>}
+      {actionError && <Alert tone="error" className="mb-4">{actionError}</Alert>}
+      {message && <Alert tone="success" className="mb-4">{message}</Alert>}
       {isDirty && !loading && (
-        <p className="flash-message flash-message--warning mb-4">
-          יש שינויים שלא נשמרו · Ctrl+S לשמירה
-        </p>
+        <Alert tone="warning" className="mb-4">יש שינויים שלא נשמרו · Ctrl+S לשמירה</Alert>
       )}
 
       {!loading && !loadError && viewMode === "notebook" && (
@@ -470,14 +438,9 @@ export default function NotebookEditor() {
               <p className="text-slate-600">
                 עדיין אין סיכום למבחן להרצאה זו. הסיכום נוצר מהמחברת המלאה.
               </p>
-              <button
-                type="button"
-                onClick={handleGenerateSummary}
-                disabled={generatingSummary}
-                className="btn-primary"
-              >
+              <Button variant="primary" icon="sparkles" onClick={handleGenerateSummary} loading={generatingSummary}>
                 {generatingSummary ? "מייצר סיכום..." : "צור סיכום למבחן"}
-              </button>
+              </Button>
             </div>
           )}
           {!summaryLoading && summaryAvailable && (

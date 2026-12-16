@@ -10,6 +10,12 @@ SmartNote is a local-first web app built to replace a tedious task: sitting thro
 ![Gemini](https://img.shields.io/badge/Gemini_API-4285F4?logo=google&logoColor=white)
 [![CI](https://github.com/adamichal/SmartNote-LMS/actions/workflows/ci.yml/badge.svg)](https://github.com/adamichal/SmartNote-LMS/actions/workflows/ci.yml)
 
+![A finished notebook in the editor](docs/images/notebook.png)
+
+![Course page with its lectures](docs/images/course.png)
+
+<sub>Screenshots use a made-up demo course.</sub>
+
 ## Highlights
 
 - **End-to-end pipeline.** FFmpeg audio extraction, offline Hebrew speech-to-text (Whisper), slide rasterizing, and Gemini synthesis into a Markdown notebook with slide images, math and diagrams.
@@ -38,6 +44,8 @@ flowchart LR
 ```
 
 The lecture pipeline is a fixed sequence that the code controls. The study agent is different: the model chooses which tool to call next (search, read a section, add a question, grade) and when it is done. See [backend/agent/README.md](backend/agent/README.md) for the design and evaluation.
+
+**What leaves your computer:** the transcript, slide text and course materials are sent to Google Gemini to write the notebook, and notebook passages are sent when you use the study agent. Recordings are transcribed locally and are not uploaded.
 
 ## Tech stack
 
@@ -77,7 +85,7 @@ SmartNote-LMS/
 ├── tests/                   # pytest suite (invented fixtures only); tests/agent for the agent
 ├── scripts/                 # maintenance and audit scripts (see scripts/README.md)
 ├── Courses/                 # your courses and lectures (local, never committed)
-└── USER_GUIDE.md            # how to use the app, in Hebrew
+└── docs/                    # USER_GUIDE.md (Hebrew walkthrough) and README images
 ```
 
 ## Getting started
@@ -132,7 +140,7 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173). The dev server proxies `/api` to the backend; health check at [http://localhost:8000/api/health](http://localhost:8000/api/health). `--reload-dir backend` keeps pipeline output in `Courses/` from restarting the server mid-run.
 
-Each lecture needs the **slides PDF** and **either** a recording (MP4/MP3, transcribed locally) **or** a transcript `.txt`. Extra PDFs (articles, handouts) can be added as sources. Full walkthrough: [USER_GUIDE.md](USER_GUIDE.md).
+Each lecture needs the **slides PDF** and **either** a recording (MP4/MP3, transcribed locally) **or** a transcript `.txt`. Extra PDFs (articles, handouts) can be added as sources. Full walkthrough: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 ## Testing
 

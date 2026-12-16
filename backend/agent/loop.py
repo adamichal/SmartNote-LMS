@@ -29,6 +29,7 @@ class AgentRun:
     steps: list[Step] = field(default_factory=list)
     stop_reason: str = "done"  # "done" or "max_steps"
     model_turns: int = 0
+    usage: dict = field(default_factory=dict)  # token counts, when the model reports them
 
 
 def run_agent(llm: LLM, tools: StudyTools, user_message: str, max_steps: int = 20,
@@ -42,7 +43,7 @@ def run_agent(llm: LLM, tools: StudyTools, user_message: str, max_steps: int = 2
 
         if not reply.tool_calls:
             run.final_text = reply.text
-            return run
+            break
 
         results = []
         for call in reply.tool_calls:
@@ -53,6 +54,8 @@ def run_agent(llm: LLM, tools: StudyTools, user_message: str, max_steps: int = 2
                 on_step(step)
             results.append((call, result))
         llm.add_tool_results(results)
+    else:  # the for loop ran out without a break
+        run.stop_reason = "max_steps"
 
-    run.stop_reason = "max_steps"
+    run.usage = dict(getattr(llm, "usage", {}))
     return run

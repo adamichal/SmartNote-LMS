@@ -46,7 +46,7 @@ python -m backend.agent.eval.run_eval --course "ניהול פרוייקטי תו
 - *refused off-topic*: for topics outside the course, the agent should create no questions
 - steps, self-corrections, time
 
-**Grading cases** (`eval/grading_cases.json`): 20 labeled student answers (correct / partial / incorrect) to 7 questions. The first labels were drafted with an AI assistant; they are being re-labeled blind by hand.
+**Grading cases** (`eval/grading_cases.json`): 49 labeled student answers (correct / partial / incorrect) across two courses, in four kinds: clear, borderline, prompt-injection and second-course. Labels come from two independent AI labeling passes (one drafted with the cases, one blind from a shuffled form), which agreed on 47 of 49 cases; the second pass is used. They have not yet been checked by a person, so treat grading accuracy as agreement with AI labels, not with a human grader.
 - *accuracy*: agent verdict equals the label
 - *binary accuracy*: did it at least separate fully correct answers from the rest
 - confusion matrix, to see *which* mistakes it makes (for example, being too generous with partial answers)

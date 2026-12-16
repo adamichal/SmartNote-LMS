@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # Only what the linter and tests need: Whisper, FFmpeg and Playwright are not used by them.
+      - run: pip install ruff pytest python-dotenv "google-genai>=2.9,<4"
+      - run: ruff check .
+      - run: pytest backend/agent -q

@@ -4,6 +4,7 @@ import Dashboard from "./pages/Dashboard";
 import LectureList from "./pages/LectureList";
 import NotebookEditor from "./pages/NotebookEditor";
 import ProcessingProgress from "./pages/ProcessingProgress";
+import QuizPage from "./pages/QuizPage";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/courses/:courseName" element={<LectureList />} />
+            <Route path="/courses/:courseName/quiz" element={<QuizPage />} />
             <Route
               path="/courses/:courseName/lectures/:lectureId/progress"
               element={<ProcessingProgress />}

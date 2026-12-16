@@ -285,6 +285,13 @@ export default function NotebookEditor() {
                 { value: "summary", label: "סיכום למבחן" },
               ]}
             />
+            <Button
+              variant="secondary"
+              icon="graduation"
+              to={`/courses/${encodeURIComponent(decodedCourse)}/quiz?lecture=${encodeURIComponent(decodedLecture)}`}
+            >
+              בחני אותי
+            </Button>
             {viewMode === "notebook" && (
               <>
                 <Button

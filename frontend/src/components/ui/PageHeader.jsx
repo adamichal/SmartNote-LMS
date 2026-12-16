@@ -1,8 +1,14 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Icon from "./Icon";
 
 /** Page title row: optional back link, title, subtitle, and actions on the opposite side. */
 export default function PageHeader({ title, subtitle, back, actions }) {
+  // Browser tab title follows the page heading.
+  useEffect(() => {
+    if (typeof title === "string" && title) document.title = `${title} · SmartNote`;
+  }, [title]);
+
   return (
     <div className="mb-8">
       {back && (

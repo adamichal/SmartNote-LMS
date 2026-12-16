@@ -1,6 +1,6 @@
 import FileUploadInput from "./FileUploadInput";
 
-export default function PresentationBulkUpload({ uploadIds, onChange }) {
+export default function PresentationBulkUpload({ uploadIds, onChange, bare = false }) {
   function addUploadId(uploadId) {
     onChange([...uploadIds, uploadId]);
   }
@@ -14,13 +14,17 @@ export default function PresentationBulkUpload({ uploadIds, onChange }) {
   }
 
   return (
-    <div className="sm:col-span-2">
-      <span className="block text-sm font-medium text-slate-700">מצגות (PDF) — אופציונלי</span>
-      <p className="mt-1 text-xs text-slate-500">
-        ניתן לבחור כמה מצגות בבת אחת. כולן יעובדו כמקור ראשי להרצאה.
-      </p>
+    <div className={bare ? "" : "sm:col-span-2"}>
+      {!bare && (
+        <>
+          <span className="block text-sm font-medium text-slate-700">מצגות (PDF) — אופציונלי</span>
+          <p className="mt-1 text-xs text-slate-500">
+            ניתן לבחור כמה מצגות בבת אחת. כולן יעובדו כמקור ראשי להרצאה.
+          </p>
+        </>
+      )}
 
-      <div className="mt-3">
+      <div className={bare ? "" : "mt-3"}>
         <FileUploadInput
           id="presentation-files"
           label=""
@@ -53,7 +57,7 @@ export default function PresentationBulkUpload({ uploadIds, onChange }) {
               >
                 <span>מצגת {index + 1}</span>
                 <span className="flex items-center gap-2">
-                  <span className="text-xs text-green-600">הועלה</span>
+                  <span className="text-xs text-emerald-700">הועלה</span>
                   <button
                     type="button"
                     onClick={() => removeUpload(index)}
@@ -68,7 +72,7 @@ export default function PresentationBulkUpload({ uploadIds, onChange }) {
         </div>
       )}
 
-      {uploadIds.length === 0 && (
+      {uploadIds.length === 0 && !bare && (
         <p className="mt-2 text-xs text-slate-500">
           העלה מצגת אחת או יותר — גם בלי מדיה או תמלול.
         </p>

@@ -1,155 +1,176 @@
 # SmartNote LMS
 
-A local-first web app that turns raw lecture material — recordings, slide decks, transcripts — into structured, exportable Hebrew study notebooks. Built to automate a genuinely tedious manual task: sitting through a lecture recording and hand-writing notes that match the slides.
+[![CI](https://github.com/adamichal/SmartNote-LMS/actions/workflows/ci.yml/badge.svg)](https://github.com/adamichal/SmartNote-LMS/actions/workflows/ci.yml)
 
-## What it does
+SmartNote turns lecture recordings and slides into structured Hebrew study notebooks, then quizzes you on them.
 
-Feed it a lecture (an MP4/MP3 recording or a plain transcript, plus the presentation PDF) and SmartNote runs a full pipeline:
+It runs on your own computer. You give it a recording (or a transcript) and the slide deck, and get back a notebook you can edit, export to Word or PDF, and practice with.
 
-1. **Audio extraction** — FFmpeg pulls audio from video and chunks it for transcription.
-2. **Transcription** — a locally-run, Hebrew-tuned Whisper model (`ivrit-ai/whisper-large-v3-turbo-ct2` via `faster-whisper`) transcribes speech to text, entirely offline.
-3. **Slide extraction** — PyMuPDF rasterizes each PDF page so the model can reference specific slides.
-4. **AI synthesis** — Google Gemini merges the transcript and slide catalog into a complete Markdown notebook, inserting slide images only where they match the discussed content and preserving RTL formatting and math notation.
-5. **Editing** — a WYSIWYG editor (Markdown ⇄ HTML via Turndown/remark, KaTeX for math, Mermaid for diagrams) lets you refine the generated notebook.
-6. **Export** — download as DOCX (built client-side with JSZip, no server round-trip) or print-to-PDF, both preserving RTL layout, math, and diagrams.
+![A finished notebook in the editor](docs/images/notebook.png)
 
-Lectures process in parallel (up to 3 concurrent jobs) in a background thread pool, each with its own progress page and resumable pipeline stages — if a step fails, you can fix the input and retry from that stage instead of starting over.
+<details>
+<summary>More screenshots</summary>
+
+![Course page with its lectures](docs/images/course.png)
+
+</details>
+
+_The screenshots show a demo course with made-up content._
+
+## Highlights
+
+- **Lecture to notebook.** A resumable pipeline: audio extraction, Hebrew transcription, slide extraction, AI writing and assembly. If a stage fails, you retry without starting over.
+- **Transcription on your machine.** A Hebrew-tuned Whisper model runs locally, so recordings are not uploaded.
+- **Built for Hebrew.** Right-to-left layout, tables and math formulas work in the editor and carry over to Word and PDF.
+- **Study agent.** A tool-calling agent writes quiz questions from your notes and grades your answers. Code checks that every quote it cites really appears in the notebook.
+- **Quality checks.** Each notebook gets a report on slide coverage, image placement and numbers that don't appear in the source, with no extra AI calls.
+
+## How it works
+
+```mermaid
+flowchart LR
+  REC["Recording<br/>MP4 / MP3"] --> FF["FFmpeg<br/>extract audio"] --> WH["Whisper<br/>local transcription"]
+  TXT["Ready transcript"] --> GEM
+  PDF["Slides PDF"] --> MU["PyMuPDF<br/>text + page images"]
+  WH --> GEM["Gemini<br/>write the notebook"]
+  MU --> GEM
+  GEM --> NB["Notebook<br/>Markdown"]
+  NB --> QC["Quality report"]
+  NB --> ED["Editor"] --> EX["Word / PDF"]
+  NB --> AG["Study agent<br/>quiz + grading"]
+```
+
+Up to 3 lectures are processed at the same time in the background, each with its own progress page. Everything is stored as plain files under `Courses/`; there is no database.
+
+**What leaves your computer:** the transcript, slide text and course materials are sent to Google Gemini to write the notebook, and notebook passages are sent when you use the study agent. Recordings are not.
 
 ## Study agent
 
-`backend/agent/` adds an AI agent on top of the notebooks: it builds a quiz from your own notes and grades your answers, using Gemini function calling in a hand-written loop. Every question and grade must quote the notebook word for word, which is checked in code. It comes with an eval set. See [backend/agent/README.md](backend/agent/README.md).
+The notebook pipeline is fixed: code decides every step. The study agent is different: the model decides which tool to call and when it is done, and the code sets the rules.
+
+- The agent loop is written by hand with Gemini function calling, without a framework.
+- Every question and grade must include a word-for-word quote from the notes. If the quote isn't there, the tool rejects the call and the agent has to fix it.
+- Notes are searched with BM25, with handling for Hebrew prefixes.
+
+It currently runs from the command line:
+
+```powershell
+python -m backend.agent.cli study "course name" "topic" -n 3 --trace
+```
+
+The agent has its own evaluation set. The first run passed every case, which mostly shows that the first set was too easy; harder cases, a second course and repeated runs are in progress. Design decisions, results and their limits are in the [study agent README](backend/agent/README.md).
 
 ## Tech stack
 
 | Layer | Technology |
 |---|---|
-| Backend | FastAPI, SQLite (aiosqlite) |
-| Frontend | React 19, Vite, TailwindCSS |
-| Transcription | faster-whisper (local, Hebrew-tuned model) |
-| AI synthesis | Google Gemini (`google-genai`) |
-| PDF processing | PyMuPDF |
-| Media processing | FFmpeg |
-| Editor | MDXEditor, Turndown, remark/rehype, KaTeX, Mermaid |
-| Export | Custom client-side DOCX builder (JSZip), browser print-to-PDF |
-
+| Backend | Python, FastAPI |
+| Frontend | React 19, Vite, Tailwind CSS |
+| Transcription | faster-whisper, `ivrit-ai/whisper-large-v3-turbo-ct2` |
+| AI | Google Gemini (`google-genai`) |
+| Media and PDF | FFmpeg, PyMuPDF |
+| Math | KaTeX |
+| Export | Word files built in the browser (JSZip), PDF through the browser's print dialog |
+| Quality | pytest, Vitest, Ruff, ESLint, GitHub Actions |
 
 ## Getting started
 
-### Prerequisites
+The commands are for Windows PowerShell.
 
-- **Python 3.11+**
-- **Node.js 18+** and npm
-- **FFmpeg** — required for audio extraction from video files
+**You need:** Python 3.11+, Node.js 20.19+ or 22.12+, [FFmpeg](https://www.gyan.dev/ffmpeg/builds/) (for recordings) and a [Gemini API key](https://aistudio.google.com/apikey).
 
-### Installing FFmpeg (Windows)
-
-1. Download a build from [https://www.gyan.dev/ffmpeg/builds/](https://www.gyan.dev/ffmpeg/builds/) (recommended: `ffmpeg-release-essentials.zip`).
-2. Extract the archive to a permanent location, e.g. `C:\ffmpeg`.
-3. Add `C:\ffmpeg\bin` to your system **PATH**, or set `FFMPEG_PATH` in `.env` (see below).
-4. Verify in a new terminal:
-
-   ```powershell
-   ffmpeg -version
-   ```
-
-### 1. Environment variables
+**1. Install**
 
 ```powershell
-copy .env.example .env
-```
-
-| Variable | Description | Required |
-|---|---|---|
-| `GEMINI_API_KEY` | Google Gemini API key (AI note synthesis) | Yes |
-| `COURSES_BASE_PATH` | Absolute path to the `Courses/` folder | Yes |
-| `FFMPEG_PATH` | Full path to `ffmpeg.exe` (if not on PATH) | If FFmpeg isn't on PATH |
-| `GEMINI_MODEL` | Override the Gemini model (auto-picked by default) | No |
-| `WHISPER_MODEL` | Override the Whisper model (defaults to a Hebrew-tuned model) | No |
-| `WHISPER_DEVICE` | `cpu` or `cuda` | No |
-
-### 2. Install dependencies
-
-From the project root:
-
-```powershell
+git clone https://github.com/adamichal/SmartNote-LMS.git
+cd SmartNote-LMS
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-```
-
-```powershell
 cd frontend
 npm install
 cd ..
 ```
 
-## Running the app
+**2. Configure**
 
-**Terminal 1 — Backend** (from project root):
+```powershell
+copy .env.example .env
+```
+
+| Variable | What it is | Required |
+|---|---|---|
+| `GEMINI_API_KEY` | Google Gemini API key | Yes |
+| `COURSES_BASE_PATH` | Full path to the `Courses/` folder. Replace the example path, or delete the line to use the project's own folder | No |
+| `FFMPEG_PATH` | Full path to `ffmpeg.exe` | Only if FFmpeg isn't on PATH |
+| `GEMINI_MODEL` | Use a specific Gemini model | No |
+| `WHISPER_MODEL` | Use a different Whisper model | No |
+| `WHISPER_DEVICE` | `cpu` (default) or `cuda` | No |
+
+**3. Run**
+
+Backend, from the project root:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 uvicorn backend.main:app --reload --port 8000 --reload-dir backend
 ```
 
-Health check: [http://localhost:8000/api/health](http://localhost:8000/api/health)
-
-**Terminal 2 — Frontend**:
+Frontend, in a second terminal:
 
 ```powershell
 cd frontend
 npm run dev
 ```
 
-App: [http://localhost:5173](http://localhost:5173)
+Open [http://localhost:5173](http://localhost:5173). If something doesn't work, [http://localhost:8000/api/health](http://localhost:8000/api/health) shows whether FFmpeg and Gemini were found, and each lecture folder has a `pipeline.log`.
 
-The Vite dev server proxies `/api` requests to the backend on port 8000. Use `--reload-dir backend` so file changes inside `Courses/` (pipeline output) don't restart the server mid-processing.
-
-### Creating lectures
-
-Each lecture requires a **presentation PDF**. You must also provide **either**:
-
-- an **MP4/MP3** recording (transcribed locally via Whisper), or
-- a **transcript `.txt` file** (skips transcription entirely)
-
-You can add **extra PDF sources** (articles, handouts) to enrich the AI summary.
-
-### FFmpeg troubleshooting
-
-On startup, the backend logs whether FFmpeg was found; check [http://localhost:8000/api/health](http://localhost:8000/api/health) as well. If `"ffmpeg": { "available": false }`:
-
-1. Set `FFMPEG_PATH` in `.env` to the **full path** to `ffmpeg.exe`, e.g. `C:/ffmpeg/bin/ffmpeg.exe`
-2. Or install FFmpeg and add its `bin` folder to your system **PATH**
-
-After fixing, restart the backend. On the next pipeline run, `pipeline.log` inside the lecture folder will contain the exact FFmpeg command used.
-
-### Export prerequisites
-
-- **PDF** — opens a print preview in the browser (Hebrew + math render correctly). Choose **Save as PDF** / **Microsoft Print to PDF** in the print dialog.
-- **DOCX** — built entirely in the browser (JSZip), nothing to install.
-  (A legacy Pandoc-based `/export` API route still exists server-side, but no UI button uses it.)
+The [user guide](docs/USER_GUIDE.md) (in Hebrew) covers creating courses, uploading lectures, editing, exporting and troubleshooting.
 
 ## Project structure
 
 ```text
-SmartNote_Project/
-├── backend/          # FastAPI application, pipeline services
-├── frontend/         # React + Vite + TailwindCSS
-├── docs/             # Design notes and specs
-├── scripts/          # One-off maintenance/export scripts
-├── Courses/          # Local storage for course/lecture data (not committed)
-└── requirements.txt  # Python dependencies
+SmartNote-LMS/
+├── backend/
+│   ├── main.py            # FastAPI app
+│   ├── config.py          # settings from .env
+│   ├── routers/           # HTTP endpoints
+│   ├── models/            # request and response schemas
+│   ├── services/
+│   │   ├── filesystem.py  # courses and lectures on disk
+│   │   ├── export.py      # server-side exports
+│   │   ├── pipeline/      # audio, transcription, slides, job runner
+│   │   ├── ai/            # Gemini client, prompts, course context, summaries
+│   │   ├── notebooks/     # assemble, format and style notebooks
+│   │   ├── quality/       # quality checks and slide coverage
+│   │   └── storage/       # uploads, job status, backups
+│   └── agent/             # study agent, with its tests and eval
+├── frontend/src/
+│   ├── pages/             # one file per screen
+│   ├── components/        # ui/ (shared kit), course/, lecture/, notebook/
+│   ├── utils/             # notebook/, mermaid/, wordExport/
+│   └── api/               # backend client
+├── tests/                 # backend tests
+├── scripts/               # maintenance scripts (see scripts/README.md)
+├── docs/                  # user guide and screenshots
+└── Courses/               # your data, not committed
 ```
 
-## Development status
+## Tests
 
-- Phase 1 (skeleton) — complete
-- Phase 2 (course & lecture management) — complete
-- Phase 3 (local file path handling) — complete
-- Phase 4 (processing pipeline through PDF extraction) — complete
-- Phase 5 (Gemini AI editing & notebook assembly) — complete
-- Phase 6 (notebook editor & export) — complete
+```powershell
+pip install -r requirements-dev.txt
+ruff check .
+pytest
+```
+
+```powershell
+cd frontend
+npm test
+```
+
+The tests don't call Gemini and don't need an API key.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE)

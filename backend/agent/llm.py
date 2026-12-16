@@ -36,7 +36,7 @@ class GeminiLLM:
                  model: str | None = None, temperature: float = 0.3):
         from google.genai import types
 
-        from backend.services.gemini_utils import get_client, resolve_gemini_model
+        from backend.services.ai.gemini_utils import get_client, resolve_gemini_model
 
         self.types = types
         self.client = get_client()

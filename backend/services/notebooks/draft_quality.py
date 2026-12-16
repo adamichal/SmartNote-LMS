@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from backend.services.job_status import log_pipeline
+from backend.services.processing.job_status import log_pipeline
 
 _H2_PATTERN = re.compile(r"^##\s+(?!🔗|פתיחה|סיכום|📋|תרגול)(.+)$", re.MULTILINE)
 _DEFINITION_PATTERN = re.compile(r"^>\s*\*\*הגדרה", re.MULTILINE)
@@ -53,8 +53,8 @@ def audit_notebook_draft(
     pdf_text: str,
 ) -> list[str]:
     """Return human-readable warnings (empty = no major issues)."""
-    from backend.services.notebook_coverage import content_slides
-    from backend.services.quality_checks import (
+    from backend.services.notebooks.coverage import content_slides
+    from backend.services.notebooks.quality_checks import (
         COVERAGE_REVIEW_BELOW,
         MIN_SLIDES_FOR_LEVEL,
         check_slide_coverage,

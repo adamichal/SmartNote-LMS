@@ -4,7 +4,7 @@ import json
 
 from backend.agent.baseline import baseline_grade, baseline_quiz
 from backend.agent.eval.run_eval import _pct, across_repeats, summarize
-from backend.agent.tests.test_agent import RISK, tools
+from tests.agent.test_agent import RISK, tools
 
 QUOTE = "תוחלת הנזק שווה להסתברות כפול החומרה"
 

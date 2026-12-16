@@ -1,8 +1,8 @@
 import json
 import re
 
-import backend.services.gemini as gemini
-from backend.services.prompt_version import (
+import backend.services.ai.gemini as gemini
+from backend.services.ai.prompt_version import (
     PRE_REWRITE_LABEL,
     current_prompt_version,
     get_lecture_prompt_version,

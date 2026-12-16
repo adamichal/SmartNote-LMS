@@ -2,7 +2,11 @@ import concurrent.futures
 import threading
 from pathlib import Path
 
-from backend.services.pipeline import retry_pipeline, run_ai_only_pipeline, run_pipeline
+from backend.services.processing.pipeline import (
+    retry_pipeline,
+    run_ai_only_pipeline,
+    run_pipeline,
+)
 
 _executor = concurrent.futures.ThreadPoolExecutor(max_workers=3, thread_name_prefix="pipeline")
 
@@ -42,7 +46,7 @@ def _submit_once(job, lecture_path: Path) -> bool:
 
 
 def _mark_lecture_queued_for_ai_retry(lecture_path: Path) -> None:
-    from backend.services.job_status import read_job_status, write_job_status
+    from backend.services.processing.job_status import read_job_status, write_job_status
 
     try:
         existing = read_job_status(lecture_path)
@@ -76,7 +80,10 @@ def submit_ai_only(lecture_path: Path) -> bool:
 def submit_course_ai_retry(course_name: str) -> int:
     """Queue AI-only reprocess for every lecture in a course. Returns how many were queued
     (lectures that are already running are skipped)."""
-    from backend.services.filesystem import get_course_path_or_404, list_lectures
+    from backend.services.storage.filesystem import (
+        get_course_path_or_404,
+        list_lectures,
+    )
 
     course_path = get_course_path_or_404(course_name)
     lectures = list_lectures(course_name)

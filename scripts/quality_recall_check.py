@@ -21,9 +21,8 @@ if str(PROJECT_ROOT) not in sys.path:
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-from backend.services.filesystem import parse_lecture_folder
-from backend.services.notebook_coverage import content_slides
-from backend.services.quality_checks import (
+from backend.services.notebooks.coverage import content_slides
+from backend.services.notebooks.quality_checks import (
     _word_found,
     _word_index,
     check_slide_coverage,
@@ -32,6 +31,7 @@ from backend.services.quality_checks import (
     run_quality_checks,
     slide_keywords,
 )
+from backend.services.storage.filesystem import parse_lecture_folder
 
 # callout / meta sections aren't lecture content, so they aren't removed
 SKIP_SECTION = re.compile(r"סיכום|מיקום בקורס|נקודות למבחן|נושאים מהמצגת|לא נדונו|פתיחה|תרגול|🔗|📋")

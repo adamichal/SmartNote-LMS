@@ -21,7 +21,7 @@ _LOG_LINE = re.compile(r"^\[(\d{4}-\d{2}-\d{2})T[^\]]*\] (.*)$")
 
 def current_prompt_version() -> str:
     # imported lazily so reading versions doesn't need the google-genai import
-    from backend.services.gemini import SYSTEM_PROMPT, USER_PROMPT_TEMPLATE
+    from backend.services.ai.gemini import SYSTEM_PROMPT, USER_PROMPT_TEMPLATE
 
     # collapse whitespace so formatting-only edits (like the CRLF cleanup) keep the hash stable
     normalized = " ".join((SYSTEM_PROMPT + USER_PROMPT_TEMPLATE).split())
@@ -59,7 +59,7 @@ def draft_date_from_log(lecture_path: Path) -> date | None:
 
 def get_lecture_prompt_version(lecture_path: Path) -> dict:
     """The version recorded in job_status if there is one, otherwise inferred from pipeline.log."""
-    from backend.services.job_status import read_job_status
+    from backend.services.processing.job_status import read_job_status
 
     try:
         recorded = read_job_status(lecture_path).get("prompt_version")

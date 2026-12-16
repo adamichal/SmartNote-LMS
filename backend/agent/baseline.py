@@ -22,7 +22,7 @@ Generate = Callable[[str], tuple[str, dict]]
 def gemini_generate(prompt: str) -> tuple[str, dict]:
     from google.genai import types
 
-    from backend.services.gemini_utils import get_client, resolve_gemini_model
+    from backend.services.ai.gemini_utils import get_client, resolve_gemini_model
 
     response = get_client().models.generate_content(
         model=resolve_gemini_model(),

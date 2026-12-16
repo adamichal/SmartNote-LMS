@@ -13,7 +13,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 from backend.config import COURSES_BASE_PATH
-from backend.services.export import export_course_notebooks_zip
+from backend.services.notebooks.export import export_course_notebooks_zip
 
 
 def main() -> None:

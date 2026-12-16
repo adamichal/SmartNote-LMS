@@ -8,8 +8,8 @@ from pathlib import Path
 from google.genai import types
 
 from backend.config import GEMINI_API_KEY
-from backend.services.gemini_utils import get_client, resolve_gemini_model
-from backend.services.job_status import log_pipeline
+from backend.services.ai.gemini_utils import get_client, resolve_gemini_model
+from backend.services.processing.job_status import log_pipeline
 
 _RETRY_DELAYS = [20, 45, 90]
 _RETRIABLE_STRINGS = ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "overloaded")

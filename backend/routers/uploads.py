@@ -5,7 +5,7 @@ from backend.models.schemas import (
     UploadInitRequest,
     UploadInitResponse,
 )
-from backend.services import uploads as upload_service
+from backend.services.storage import uploads as upload_service
 
 router = APIRouter(prefix="/api/uploads", tags=["uploads"])
 

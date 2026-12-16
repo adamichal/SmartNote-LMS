@@ -1,8 +1,8 @@
 import subprocess
 from pathlib import Path
 
-from backend.services.ffmpeg_utils import resolve_ffmpeg_executable
-from backend.services.job_status import log_pipeline
+from backend.services.processing.ffmpeg_utils import resolve_ffmpeg_executable
+from backend.services.processing.job_status import log_pipeline
 
 
 def _format_command(command: list[str]) -> str:

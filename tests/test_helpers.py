@@ -1,7 +1,8 @@
 import pytest
 
-from backend.services import exam_summary, gemini
-from backend.services.filesystem import parse_lecture_folder
+from backend.services.ai import gemini
+from backend.services.notebooks import exam_summary
+from backend.services.storage.filesystem import parse_lecture_folder
 
 
 def test_parse_lecture_folder():

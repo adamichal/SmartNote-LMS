@@ -264,12 +264,9 @@ export default function LectureList() {
         {error && <Alert tone="error">{error}</Alert>}
       </div>
 
-      <div className="mb-8">
-        <CourseContextPanel courseName={decodedName} />
-      </div>
-
-      <div className="mb-8">
+      <div className="mb-8 flex flex-wrap items-start gap-3">
         <NewLectureForm onCreate={handleCreateLecture} />
+        <CourseContextPanel courseName={decodedName} />
       </div>
 
       <h2 className="mb-3 text-sm font-semibold tracking-wide text-slate-500">הרצאות</h2>
@@ -310,7 +307,7 @@ export default function LectureList() {
               className="px-5 py-4 transition-colors hover:border-brand-200"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex min-w-0 flex-1 items-start gap-3">
+                <div className="flex min-w-[min(100%,16rem)] flex-1 items-start gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-600">
                     {lecture.number}
                   </span>

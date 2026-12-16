@@ -61,9 +61,8 @@ function SourceQuote({ courseName, lectureId, title, quote }) {
   );
 }
 
-function QuestionCard({ courseName, index, total, question, onGraded }) {
-  const [answer, setAnswer] = useState("");
-  const [grade, setGrade] = useState(null);
+/** One question. Its answer and grade live in QuizPage, so going back to a question keeps them. */
+function QuestionCard({ courseName, index, total, question, answer, onAnswer, grade, onGraded }) {
   const [grading, setGrading] = useState(false);
   const [error, setError] = useState("");
   const [showAnswer, setShowAnswer] = useState(false);
@@ -77,8 +76,7 @@ function QuestionCard({ courseName, index, total, question, onGraded }) {
         answer,
         lectureId: question.lecture_id,
       });
-      setGrade(result);
-      onGraded(result.verdict);
+      onGraded(result);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -98,7 +96,7 @@ function QuestionCard({ courseName, index, total, question, onGraded }) {
 
       <textarea
         value={answer}
-        onChange={(e) => setAnswer(e.target.value)}
+        onChange={(e) => onAnswer(e.target.value)}
         disabled={!!grade}
         rows={4}
         placeholder="התשובה שלך..."
@@ -151,14 +149,16 @@ export default function QuizPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [current, setCurrent] = useState(0);
-  const [results, setResults] = useState({});
+  const [answers, setAnswers] = useState({}); // question index -> typed answer
+  const [grades, setGrades] = useState({}); // question index -> grade response
 
   async function handleCreate(e) {
     e.preventDefault();
     setLoading(true);
     setError("");
     setQuiz(null);
-    setResults({});
+    setAnswers({});
+    setGrades({});
     setCurrent(0);
     try {
       setQuiz(await createQuiz(decodedCourse, { topic, nQuestions: count, lectureId }));
@@ -170,8 +170,9 @@ export default function QuizPage() {
   }
 
   const questions = quiz?.questions || [];
-  const done = questions.length > 0 && Object.keys(results).length === questions.length;
-  const tally = Object.values(results).reduce((acc, v) => ({ ...acc, [v]: (acc[v] || 0) + 1 }), {});
+  const done = questions.length > 0 && Object.keys(grades).length === questions.length;
+  const tally = Object.values(grades).reduce(
+    (acc, g) => ({ ...acc, [g.verdict || "none"]: (acc[g.verdict || "none"] || 0) + 1 }), {});
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -236,7 +237,10 @@ export default function QuizPage() {
             index={current}
             total={questions.length}
             question={questions[current]}
-            onGraded={(verdict) => setResults((r) => ({ ...r, [current]: verdict || "none" }))}
+            answer={answers[current] || ""}
+            onAnswer={(text) => setAnswers((a) => ({ ...a, [current]: text }))}
+            grade={grades[current] || null}
+            onGraded={(result) => setGrades((g) => ({ ...g, [current]: result }))}
           />
           <div className="flex items-center justify-between">
             <Button variant="ghost" icon="arrowRight" disabled={current === 0}

@@ -197,6 +197,11 @@ export default function LectureList() {
         actions={
           lectures.length > 0 && (
             <>
+              {completedCount > 0 && (
+                <Button variant="secondary" icon="graduation" to={`/courses/${encodeURIComponent(decodedName)}/quiz`}>
+                  בחני אותי
+                </Button>
+              )}
               <Button
                 variant="ghost"
                 icon="refresh"

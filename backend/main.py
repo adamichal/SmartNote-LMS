@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import COURSES_BASE_PATH
-from backend.routers import courses, files, lectures, uploads
+from backend.routers import agent, courses, files, lectures, uploads
 from backend.services.export import check_pdf_export_available
 from backend.services.ffmpeg_utils import verify_ffmpeg_on_startup
 from backend.services.gemini_utils import verify_gemini_on_startup
@@ -40,6 +40,7 @@ app.include_router(courses.router)
 app.include_router(files.router)
 app.include_router(uploads.router)
 app.include_router(lectures.router)
+app.include_router(agent.router)
 
 
 @app.get("/api/health")

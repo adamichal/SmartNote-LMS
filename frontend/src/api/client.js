@@ -285,3 +285,19 @@ export async function uploadFile(file, fileType, onProgress) {
 
   return init.upload_id;
 }
+
+// ---- study agent (backend/agent) ----
+
+export function createQuiz(courseName, { topic = "", nQuestions = 3, lectureId = null } = {}) {
+  return request(`/courses/${encodeURIComponent(courseName)}/quiz`, {
+    method: "POST",
+    body: JSON.stringify({ topic, n_questions: nQuestions, lecture_id: lectureId }),
+  });
+}
+
+export function gradeQuizAnswer(courseName, { question, answer, lectureId = null }) {
+  return request(`/courses/${encodeURIComponent(courseName)}/quiz/grade`, {
+    method: "POST",
+    body: JSON.stringify({ question, answer, lecture_id: lectureId }),
+  });
+}

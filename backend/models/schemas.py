@@ -135,3 +135,45 @@ class CourseContextPreview(BaseModel):
     content: str
     char_count: int
     max_chars: int
+
+
+class QuizRequest(BaseModel):
+    topic: str = ""  # empty = the whole lecture (needs lecture_id)
+    n_questions: int = Field(default=3, ge=1, le=8)
+    lecture_id: str | None = None
+
+
+class AgentStep(BaseModel):
+    tool: str
+    ok: bool
+    detail: str  # short summary of the arguments, for showing the agent's work
+
+
+class QuizQuestionOut(BaseModel):
+    question: str
+    answer: str
+    quote: str
+    section_id: str
+    lecture_id: str
+    section_title: str
+
+
+class QuizResponse(BaseModel):
+    questions: list[QuizQuestionOut]
+    message: str
+    steps: list[AgentStep]
+
+
+class GradeRequest(BaseModel):
+    question: str = Field(min_length=1)
+    answer: str = ""
+    lecture_id: str | None = None
+
+
+class GradeResponse(BaseModel):
+    verdict: str | None  # correct / partial / incorrect, or None if the agent gave no grade
+    feedback: str
+    quote: str
+    section_id: str
+    section_title: str
+    steps: list[AgentStep]

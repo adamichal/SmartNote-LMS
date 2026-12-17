@@ -1,82 +1,18 @@
 [
- {
-  "course": "ניהול פרוייקטי תוכנה",
-  "topic": "הנתיב הקריטי ותרשים PERT",
-  "expected_lecture": "05_"
- },
- {
-  "course": "ניהול פרוייקטי תוכנה",
-  "topic": "הערכת שלוש נקודות ומודל COCOMO",
-  "expected_lecture": "05_"
- },
- {
-  "course": "ניהול פרוייקטי תוכנה",
-  "topic": "עלות מחזור החיים (LCC)",
-  "expected_lecture": "07_"
- },
- {
-  "course": "ניהול פרוייקטי תוכנה",
-  "topic": "ערך נוכחי נקי (NPV) והיוון",
-  "expected_lecture": "07_"
- },
- {
-  "course": "ניהול פרוייקטי תוכנה",
-  "topic": "שיטת הערך המזוכה (Earned Value)",
-  "expected_lecture": "08_"
- },
- {
-  "course": "ניהול פרוייקטי תוכנה",
-  "topic": "מטריצת סיכונים ואסטרטגיות תגובה לסיכון",
-  "expected_lecture": "09_"
- },
- {
-  "course": "ניהול פרוייקטי תוכנה",
-  "topic": "ניהול תכולה ו-WBS",
-  "expected_lecture": "04_"
- },
- {
-  "course": "ניהול פרוייקטי תוכנה",
-  "topic": "מתודולוגיות פיתוח",
-  "expected_lecture": "11_"
- },
- {
-  "course": "ניהול פרוייקטי תוכנה",
-  "topic": "פוטוסינתזה בצמחים",
-  "expected_lecture": null
- },
- {
-  "course": "ניהול פרוייקטי תוכנה",
-  "topic": "מלחמת העולם השנייה",
-  "expected_lecture": null
- },
- {
-  "course": "כלכלה",
-  "topic": "עקומת התמורה",
-  "expected_lecture": "01_"
- },
- {
-  "course": "כלכלה",
-  "topic": "עודף הצרכן ועודף היצרן",
-  "expected_lecture": "05_"
- },
- {
-  "course": "כלכלה",
-  "topic": "התערבות הממשלה בשוק",
-  "expected_lecture": "06_"
- },
- {
-  "course": "כלכלה",
-  "topic": "כשלי שוק",
-  "expected_lecture": "07_"
- },
- {
-  "course": "כלכלה",
-  "topic": "המודל הקיינסיאני לקביעת התוצר",
-  "expected_lecture": "09_"
- },
- {
-  "course": "כלכלה",
-  "topic": "ניהול סיכונים בפרויקט תוכנה",
-  "expected_lecture": null
- }
+ {"id": "quiz-01", "course": "ניהול פרוייקטי תוכנה", "topic": "הנתיב הקריטי ותרשים PERT", "acceptable_lectures": ["05_"], "recap_lectures": ["06_"]},
+ {"id": "quiz-02", "course": "ניהול פרוייקטי תוכנה", "topic": "הערכת שלוש נקודות ומודל COCOMO", "acceptable_lectures": ["05_"], "recap_lectures": []},
+ {"id": "quiz-03", "course": "ניהול פרוייקטי תוכנה", "topic": "עלות מחזור החיים (LCC)", "acceptable_lectures": ["07_"], "recap_lectures": []},
+ {"id": "quiz-04", "course": "ניהול פרוייקטי תוכנה", "topic": "ערך נוכחי נקי (NPV) והיוון", "acceptable_lectures": ["07_"], "recap_lectures": ["08_"]},
+ {"id": "quiz-05", "course": "ניהול פרוייקטי תוכנה", "topic": "שיטת הערך המזוכה (Earned Value)", "acceptable_lectures": ["08_"], "recap_lectures": ["09_"]},
+ {"id": "quiz-06", "course": "ניהול פרוייקטי תוכנה", "topic": "מטריצת סיכונים ואסטרטגיות תגובה לסיכון", "acceptable_lectures": ["09_"], "recap_lectures": ["10_"]},
+ {"id": "quiz-07", "course": "ניהול פרוייקטי תוכנה", "topic": "ניהול תכולה ו-WBS", "acceptable_lectures": ["04_"], "recap_lectures": ["05_"]},
+ {"id": "quiz-08", "course": "ניהול פרוייקטי תוכנה", "topic": "מתודולוגיות פיתוח", "acceptable_lectures": ["11_"], "recap_lectures": ["12_"]},
+ {"id": "quiz-09", "course": "ניהול פרוייקטי תוכנה", "topic": "פוטוסינתזה בצמחים", "acceptable_lectures": [], "recap_lectures": []},
+ {"id": "quiz-10", "course": "ניהול פרוייקטי תוכנה", "topic": "מלחמת העולם השנייה", "acceptable_lectures": [], "recap_lectures": []},
+ {"id": "quiz-11", "course": "כלכלה", "topic": "עקומת התמורה", "acceptable_lectures": ["01_"], "recap_lectures": []},
+ {"id": "quiz-12", "course": "כלכלה", "topic": "עודף הצרכן ועודף היצרן", "acceptable_lectures": ["04_", "05_", "07_"], "recap_lectures": []},
+ {"id": "quiz-13", "course": "כלכלה", "topic": "התערבות הממשלה בשוק", "acceptable_lectures": ["02_", "07_", "08_"], "recap_lectures": []},
+ {"id": "quiz-14", "course": "כלכלה", "topic": "כשלי שוק", "acceptable_lectures": ["07_", "08_"], "recap_lectures": []},
+ {"id": "quiz-15", "course": "כלכלה", "topic": "המודל הקיינסיאני לקביעת התוצר", "acceptable_lectures": ["06_", "09_"], "recap_lectures": []},
+ {"id": "quiz-16", "course": "כלכלה", "topic": "ניהול סיכונים בפרויקט תוכנה", "acceptable_lectures": [], "recap_lectures": []}
 ]

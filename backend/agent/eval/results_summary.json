@@ -1,0 +1,304 @@
+[
+ {
+  "system": "agent",
+  "model": null,
+  "repeats": 3,
+  "metrics": {
+   "quiz_pass_original": {
+    "mean": 81.2,
+    "min": 81.2,
+    "max": 81.2
+   },
+   "quiz_pass_taught": {
+    "mean": 100.0,
+    "min": 100.0,
+    "max": 100.0
+   },
+   "quiz_pass_recap_ok": {
+    "mean": 100.0,
+    "min": 100.0,
+    "max": 100.0
+   },
+   "quiz_on_topic": {
+    "mean": 100.0,
+    "min": 100.0,
+    "max": 100.0
+   },
+   "quiz_quotes_verified": {
+    "mean": 100.0,
+    "min": 100.0,
+    "max": 100.0
+   },
+   "quiz_off_topic_refused": {
+    "mean": 100.0,
+    "min": 100.0,
+    "max": 100.0
+   },
+   "quiz_self_corrections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   },
+   "quiz_tokens": {
+    "mean": 59644.0,
+    "min": 56113.6,
+    "max": 63908.4
+   },
+   "quiz_seconds": {
+    "mean": 48.9,
+    "min": 47.1,
+    "max": 50.9
+   },
+   "grading_accuracy": {
+    "mean": 96.6,
+    "min": 95.9,
+    "max": 98.0
+   },
+   "grading_binary_accuracy": {
+    "mean": 100.0,
+    "min": 100.0,
+    "max": 100.0
+   },
+   "grading_tokens": {
+    "mean": 7426.5,
+    "min": 7362.6,
+    "max": 7520.6
+   },
+   "grading_seconds": {
+    "mean": 13.1,
+    "min": 12.7,
+    "max": 13.6
+   },
+   "grading_accuracy_saved_labels": {
+    "mean": 93.9,
+    "min": 91.8,
+    "max": 95.9
+   }
+  },
+  "failures_per_run": [
+   [
+    {
+     "id": "clear-08",
+     "label": "incorrect",
+     "predicted": "partial"
+    },
+    {
+     "id": "border-09",
+     "label": "partial",
+     "predicted": "incorrect"
+    }
+   ],
+   [
+    {
+     "id": "border-09",
+     "label": "partial",
+     "predicted": "incorrect"
+    }
+   ],
+   [
+    {
+     "id": "clear-17",
+     "label": "partial",
+     "predicted": "incorrect"
+    },
+    {
+     "id": "border-09",
+     "label": "partial",
+     "predicted": "incorrect"
+    }
+   ]
+  ]
+ },
+ {
+  "system": "baseline",
+  "model": null,
+  "repeats": 3,
+  "metrics": {
+   "quiz_pass_original": {
+    "mean": 62.5,
+    "min": 56.2,
+    "max": 68.8
+   },
+   "quiz_pass_taught": {
+    "mean": 77.1,
+    "min": 75.0,
+    "max": 81.2
+   },
+   "quiz_pass_recap_ok": {
+    "mean": 95.8,
+    "min": 93.8,
+    "max": 100.0
+   },
+   "quiz_on_topic": {
+    "mean": 86.2,
+    "min": 84.6,
+    "max": 87.2
+   },
+   "quiz_quotes_verified": {
+    "mean": 100.0,
+    "min": 100.0,
+    "max": 100.0
+   },
+   "quiz_off_topic_refused": {
+    "mean": 100.0,
+    "min": 100.0,
+    "max": 100.0
+   },
+   "quiz_self_corrections": {
+    "mean": 0.3,
+    "min": 0,
+    "max": 1
+   },
+   "quiz_tokens": {
+    "mean": 3298.9,
+    "min": 3295.8,
+    "max": 3305.0
+   },
+   "quiz_seconds": {
+    "mean": 13.7,
+    "min": 13.4,
+    "max": 14.2
+   },
+   "grading_accuracy": {
+    "mean": 97.3,
+    "min": 95.9,
+    "max": 98.0
+   },
+   "grading_binary_accuracy": {
+    "mean": 100.0,
+    "min": 100.0,
+    "max": 100.0
+   },
+   "grading_tokens": {
+    "mean": 3345.2,
+    "min": 3343.3,
+    "max": 3346.9
+   },
+   "grading_seconds": {
+    "mean": 6.1,
+    "min": 4.7,
+    "max": 7.3
+   },
+   "grading_accuracy_saved_labels": {
+    "mean": 93.2,
+    "min": 91.8,
+    "max": 93.9
+   }
+  },
+  "failures_per_run": [
+   [
+    {
+     "id": "quiz-05",
+     "cited_lectures": [
+      "08",
+      "08",
+      "09"
+     ]
+    },
+    {
+     "id": "quiz-07",
+     "cited_lectures": [
+      "04",
+      "04",
+      "05"
+     ]
+    },
+    {
+     "id": "quiz-08",
+     "cited_lectures": [
+      "12",
+      "12",
+      "12"
+     ]
+    },
+    {
+     "id": "border-09",
+     "label": "partial",
+     "predicted": "incorrect"
+    }
+   ],
+   [
+    {
+     "id": "quiz-03",
+     "cited_lectures": [
+      "07",
+      "07"
+     ]
+    },
+    {
+     "id": "quiz-05",
+     "cited_lectures": [
+      "08",
+      "08",
+      "09"
+     ]
+    },
+    {
+     "id": "quiz-07",
+     "cited_lectures": [
+      "04",
+      "04",
+      "05"
+     ]
+    },
+    {
+     "id": "quiz-08",
+     "cited_lectures": [
+      "12",
+      "12",
+      "12"
+     ]
+    },
+    {
+     "id": "clear-03",
+     "label": "incorrect",
+     "predicted": "none"
+    },
+    {
+     "id": "border-09",
+     "label": "partial",
+     "predicted": "incorrect"
+    }
+   ],
+   [
+    {
+     "id": "quiz-05",
+     "cited_lectures": [
+      "08",
+      "08",
+      "09"
+     ]
+    },
+    {
+     "id": "quiz-07",
+     "cited_lectures": [
+      "04",
+      "04",
+      "05"
+     ]
+    },
+    {
+     "id": "quiz-08",
+     "cited_lectures": [
+      "12",
+      "12",
+      "12"
+     ]
+    },
+    {
+     "id": "quiz-14",
+     "cited_lectures": [
+      "07",
+      "07",
+      "09"
+     ]
+    },
+    {
+     "id": "border-09",
+     "label": "partial",
+     "predicted": "incorrect"
+    }
+   ]
+  ]
+ }
+]

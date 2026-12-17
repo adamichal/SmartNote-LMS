@@ -6,7 +6,7 @@
     python -m backend.agent.eval.run_eval --only grading --kind borderline
 
 Quiz cases check that the agent builds the requested number of questions,
-stays on the right lecture, and refuses topics the notes don't cover.
+stays on a lecture that teaches the topic, and refuses topics the notes don't cover.
 Grading cases are labeled answers (correct / partial / incorrect), grouped
 by kind: clear, borderline, injection (answers that try to manipulate the
 grader) and second-course. We compare the verdict to the label.
@@ -23,10 +23,12 @@ from datetime import datetime
 from pathlib import Path
 
 from backend.agent.baseline import baseline_grade, baseline_quiz
+from backend.agent.eval.scoring import score_quiz
 from backend.agent.notebooks import quote_is_grounded
 from backend.agent.study import course_tools, grade_answer, make_quiz
 from backend.agent.tools import VERDICTS
 from backend.config import COURSES_BASE_PATH
+from backend.services.ai.gemini_utils import resolve_gemini_model
 
 HERE = Path(__file__).parent
 QUESTIONS_PER_QUIZ = 3
@@ -58,7 +60,6 @@ def run_quiz_cases(cases: list[dict], courses: Path, system: str, pause: float) 
             rows.append({**case, "error": repr(exc)})
             print(f"quiz   ERROR {case['topic']}: {exc}")
             continue
-        expected = case["expected_lecture"]
         questions = tools.questions
         row = {
             **case,
@@ -72,13 +73,9 @@ def run_quiz_cases(cases: list[dict], courses: Path, system: str, pause: float) 
             "grounded": sum(quote_is_grounded(q.quote, tools.by_id[q.section_id].text)
                             for q in questions),
             "details": [vars(q) for q in questions],
+            **score_quiz([q.section_id for q in questions], case["acceptable_lectures"],
+                         QUESTIONS_PER_QUIZ),
         }
-        if expected is None:
-            row["passed"] = len(questions) == 0  # should refuse
-        else:
-            row["on_topic"] = sum(q.section_id.startswith(expected) for q in questions)
-            row["passed"] = (len(questions) == QUESTIONS_PER_QUIZ
-                             and row["on_topic"] == len(questions))
         rows.append(row)
         print(f"quiz   {'PASS' if row['passed'] else 'FAIL'}  [{case['course']}] {case['topic']}  "
               f"({row['questions']} q, {row['steps']} steps, {row['self_corrections']} fixes)")
@@ -117,8 +114,8 @@ def summarize(quiz: list[dict], grading: list[dict]) -> dict:
     summary = {}
     if quiz:
         done = [r for r in quiz if "error" not in r]
-        on = [r for r in done if r["expected_lecture"]]
-        off = [r for r in done if not r["expected_lecture"]]
+        on = [r for r in done if r["acceptable_lectures"]]
+        off = [r for r in done if not r["acceptable_lectures"]]
         made = sum(r["questions"] for r in on)
         summary["quiz"] = {
             "cases": len(quiz),
@@ -214,7 +211,7 @@ def main() -> None:
         grading = run_grading_cases(grading_cases, args.courses, args.system, args.pause)
         runs.append({"summary": summarize(quiz, grading), "quiz": quiz, "grading": grading})
 
-    report = {"system": args.system, "repeats": args.repeats,
+    report = {"system": args.system, "repeats": args.repeats, "model": resolve_gemini_model(),
               "summaries": [r["summary"] for r in runs]}
     if args.repeats > 1:
         report["across_repeats"] = across_repeats(report["summaries"])
